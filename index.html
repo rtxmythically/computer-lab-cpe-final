@@ -7,7 +7,7 @@
 <meta name="description" content="計算機實驗第 10 到 14 週的 20 道 UVa 期末考題目。核心思路、步驟拆解、手算追蹤、易錯點與完全一致的老師 C++ 原始碼。">
 <title>CPE 期末複習 · 計算機實驗</title>
 <style>
-:root{color-scheme:light;--paper:#faf9f6;--rail:#f0efe9;--soft:#f4f3ed;--ink:#252924;--secondary:#424941;--muted:#596157;--line:#dedfd5;--accent:#235847;--active:#e0ebe2;--active-line:#30745f;--example:#ebf0e9;--idea:#f1f5f2;--code:#1d2420;--code-text:#e8eee7;--sidebar:276px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ease:cubic-bezier(.2,.65,.3,1)}
+:root{color-scheme:light;--paper:#faf9f6;--rail:#f0efe9;--soft:#f4f3ed;--ink:#252924;--secondary:#424941;--muted:#596157;--line:#dedfd5;--accent:#235847;--active:#e0ebe2;--active-line:#30745f;--example:#ebf0e9;--idea:#f1f5f2;--code:#1d2420;--code-text:#e8eee7;--sidebar:296px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ease:cubic-bezier(.2,.65,.3,1)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#1c211e;--rail:#181c19;--soft:#252b26;--ink:#eef0e8;--secondary:#d3dbd0;--muted:#acb8ab;--line:#39443b;--accent:#9bd6ba;--active:#263c31;--active-line:#82c5a7;--example:#24332a;--idea:#213028;--code:#121714;--code-text:#e8eee7}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,13 +37,15 @@ p code,li code,dd code,td code{background:var(--soft);border-radius:4px;padding:
 .progress-fill{height:100%;width:0%;background:var(--active-line);transition:width 200ms var(--ease)}
 .catalog{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 16px}
 .group-title{margin:12px 8px 4px;font-size:.72rem;font-weight:600;color:var(--muted)}
-.nav-link{min-height:36px;display:grid;grid-template-columns:46px minmax(0,1fr) 14px;align-items:center;gap:6px;border:1px solid transparent;border-inline-start:2px solid transparent;border-radius:6px;padding:4px 8px;color:var(--secondary);font-size:.84rem;line-height:1.35;text-decoration:none;transition:background-color 140ms var(--ease),color 140ms var(--ease)}
+.nav-link{min-height:42px;display:grid;grid-template-columns:46px minmax(0,1fr) 12px;align-items:start;gap:6px;border:1px solid transparent;border-inline-start:2px solid transparent;border-radius:6px;padding:6px 8px;color:var(--secondary);font-size:.84rem;line-height:1.35;text-decoration:none;transition:background-color 140ms var(--ease),color 140ms var(--ease)}
 .nav-link:hover{background:var(--soft);color:var(--ink)}
 .nav-link[aria-current]{border-inline-start-color:var(--active-line);background:var(--active);color:var(--ink);font-weight:600}
-.nav-id{color:var(--muted);font:.72rem var(--mono)}
+.nav-id{color:var(--muted);font:.72rem var(--mono);padding-top:2px}
 .nav-link[aria-current] .nav-id{color:var(--accent)}
-.nav-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav-check{width:8px;height:8px;border-radius:99px;justify-self:end;background:transparent;transition:background-color 140ms var(--ease)}
+.nav-title{min-width:0}
+.nav-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-note{display:block;margin-top:1px;font-size:.73rem;font-weight:400;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}
+.nav-check{width:8px;height:8px;border-radius:99px;justify-self:end;margin-top:5px;background:transparent;transition:background-color 140ms var(--ease)}
 .nav-link.is-done .nav-check{background:var(--active-line)}
 .side-foot{margin-top:auto;padding:12px 18px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);line-height:1.55}
 .side-foot strong{color:var(--secondary)}
@@ -184,34 +186,34 @@ pre code{font:inherit;overflow-wrap:normal;background:transparent;padding:0;colo
     </div>
     <nav class="catalog" aria-label="依週次選題">
 <section aria-label="第 10 週"><h2 class="group-title">第 10 週</h2>
-<a class="nav-link" href="#uva-12019" data-question="uva-12019"><span class="nav-id">12019</span><span class="nav-title">2011 年日期求星期幾</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10041" data-question="uva-10041"><span class="nav-id">10041</span><span class="nav-title">維托的家族（中位數最小距離和）</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10190" data-question="uva-10190"><span class="nav-id">10190</span><span class="nav-title">不斷整除直到變 1</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10222" data-question="uva-10222"><span class="nav-id">10222</span><span class="nav-title">鍵盤左移兩格解碼</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-12019" data-question="uva-12019"><span class="nav-id">12019</span><span class="nav-title"><span class="nav-name">2011 年日期求星期幾</span><span class="nav-note">(2011 日期算星期幾)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10041" data-question="uva-10041"><span class="nav-id">10041</span><span class="nav-title"><span class="nav-name">維托的家族（中位數最小距離和）</span><span class="nav-note">(中位數最小距離)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10190" data-question="uva-10190"><span class="nav-id">10190</span><span class="nav-title"><span class="nav-name">不斷整除直到變 1</span><span class="nav-note">(一直除到 1 / Boring!)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10222" data-question="uva-10222"><span class="nav-id">10222</span><span class="nav-title"><span class="nav-name">鍵盤左移兩格解碼</span><span class="nav-note">(鍵盤左移兩格)</span></span><span class="nav-check" aria-hidden="true"></span></a>
 </section>
 <section aria-label="第 11 週"><h2 class="group-title">第 11 週</h2>
-<a class="nav-link" href="#uva-10062" data-question="uva-10062"><span class="nav-id">10062</span><span class="nav-title">字元頻率排序</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10008" data-question="uva-10008"><span class="nav-id">10008</span><span class="nav-title">密碼字母頻率統計</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10038" data-question="uva-10038"><span class="nav-id">10038</span><span class="nav-title">快樂的跳躍者</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10908" data-question="uva-10908"><span class="nav-id">10908</span><span class="nav-title">最大同字元正方形</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10062" data-question="uva-10062"><span class="nav-id">10062</span><span class="nav-title"><span class="nav-name">字元頻率排序</span><span class="nav-note">(次數升冪、ASCII 降冪)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10008" data-question="uva-10008"><span class="nav-id">10008</span><span class="nav-title"><span class="nav-name">密碼字母頻率統計</span><span class="nav-note">(A–Z 次數降冪、字母升冪)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10038" data-question="uva-10038"><span class="nav-id">10038</span><span class="nav-title"><span class="nav-name">快樂的跳躍者</span><span class="nav-note">(Jolly Jumpers 相鄰差)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10908" data-question="uva-10908"><span class="nav-id">10908</span><span class="nav-title"><span class="nav-name">最大同字元正方形</span><span class="nav-note">(中心向外擴張)</span></span><span class="nav-check" aria-hidden="true"></span></a>
 </section>
 <section aria-label="第 12 週"><h2 class="group-title">第 12 週</h2>
-<a class="nav-link" href="#uva-10409" data-question="uva-10409"><span class="nav-id">10409</span><span class="nav-title">滾骰子模擬</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10812" data-question="uva-10812"><span class="nav-id">10812</span><span class="nav-title">猜兩隊比分（和差問題）</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-11461" data-question="uva-11461"><span class="nav-id">11461</span><span class="nav-title">區間完全平方數個數</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-11063" data-question="uva-11063"><span class="nav-id">11063</span><span class="nav-title">B2 數列檢查</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10409" data-question="uva-10409"><span class="nav-id">10409</span><span class="nav-title"><span class="nav-name">滾骰子模擬</span><span class="nav-note">(東西南北滾動模擬)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10812" data-question="uva-10812"><span class="nav-id">10812</span><span class="nav-title"><span class="nav-name">猜兩隊比分（和差問題）</span><span class="nav-note">(和 s 差 d 算兩隊分數)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-11461" data-question="uva-11461"><span class="nav-id">11461</span><span class="nav-title"><span class="nav-name">區間完全平方數個數</span><span class="nav-note">(區間 [a, b] 平方數)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-11063" data-question="uva-11063"><span class="nav-id">11063</span><span class="nav-title"><span class="nav-name">B2 數列檢查</span><span class="nav-note">(遞增＋兩兩和不重複)</span></span><span class="nav-check" aria-hidden="true"></span></a>
 </section>
 <section aria-label="第 13 週"><h2 class="group-title">第 13 週</h2>
-<a class="nav-link" href="#uva-11417" data-question="uva-11417"><span class="nav-id">11417</span><span class="nav-title">雙層迴圈 GCD 總和</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10235" data-question="uva-10235"><span class="nav-id">10235</span><span class="nav-title">質數與反轉質數（Emirp）</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-948" data-question="uva-948"><span class="nav-id">948</span><span class="nav-title">費氏進位表示法</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10019" data-question="uva-10019"><span class="nav-id">10019</span><span class="nav-title">趣味加密法（十進位／十六進位轉二進位數 1）</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-11417" data-question="uva-11417"><span class="nav-id">11417</span><span class="nav-title"><span class="nav-name">雙層迴圈 GCD 總和</span><span class="nav-note">(雙層迴圈最大公因數)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10235" data-question="uva-10235"><span class="nav-id">10235</span><span class="nav-title"><span class="nav-name">質數與反轉質數（Emirp）</span><span class="nav-note">(prime / emirp 判斷)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-948" data-question="uva-948"><span class="nav-id">948</span><span class="nav-title"><span class="nav-name">費氏進位表示法</span><span class="nav-note">(不相鄰費氏數表示)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10019" data-question="uva-10019"><span class="nav-id">10019</span><span class="nav-title"><span class="nav-name">趣味加密法（十進位／十六進位轉二進位數 1）</span><span class="nav-note">(十進位與十六進位數 1)</span></span><span class="nav-check" aria-hidden="true"></span></a>
 </section>
 <section aria-label="第 14 週"><h2 class="group-title">第 14 週</h2>
-<a class="nav-link" href="#uva-10170" data-question="uva-10170"><span class="nav-id">10170</span><span class="nav-title">無限房間的旅館</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10642" data-question="uva-10642"><span class="nav-id">10642</span><span class="nav-title">斜線網格步數</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-118" data-question="uva-118"><span class="nav-id">118</span><span class="nav-title">機器人探索與邊界標記</span><span class="nav-check" aria-hidden="true"></span></a>
-<a class="nav-link" href="#uva-10189" data-question="uva-10189"><span class="nav-id">10189</span><span class="nav-title">踩地雷提示地圖</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10170" data-question="uva-10170"><span class="nav-id">10170</span><span class="nav-title"><span class="nav-name">無限房間的旅館</span><span class="nav-note">(旅行團人數累加、long long)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10642" data-question="uva-10642"><span class="nav-id">10642</span><span class="nav-title"><span class="nav-name">斜線網格步數</span><span class="nav-note">(對角線公式、long long)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-118" data-question="uva-118"><span class="nav-id">118</span><span class="nav-title"><span class="nav-name">機器人探索與邊界標記</span><span class="nav-note">(轉向移動＋掉落標記 LOST)</span></span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10189" data-question="uva-10189"><span class="nav-id">10189</span><span class="nav-title"><span class="nav-name">踩地雷提示地圖</span><span class="nav-note">(八方向地雷數)</span></span><span class="nav-check" aria-hidden="true"></span></a>
 </section>
     </nav>
     <p class="side-foot"><strong>期末上機考規定</strong><br>第 10–14 週抽 4 題 · 2.5 小時<br>全英文無翻譯 · 鍵盤 ← / → 換題</p>
