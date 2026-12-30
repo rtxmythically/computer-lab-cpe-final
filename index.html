@@ -1,0 +1,2708 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="計算機實驗第 10 到 14 週的 20 道 UVa 期末考題目。核心思路、步驟拆解、手算追蹤、易錯點與完全一致的老師 C++ 原始碼。">
+<title>CPE 期末複習 · 計算機實驗</title>
+<style>
+:root{color-scheme:light;--paper:#faf9f6;--rail:#f0efe9;--soft:#f4f3ed;--ink:#252924;--secondary:#424941;--muted:#596157;--line:#dedfd5;--accent:#235847;--active:#e0ebe2;--active-line:#30745f;--example:#ebf0e9;--idea:#f1f5f2;--code:#1d2420;--code-text:#e8eee7;--sidebar:276px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--ease:cubic-bezier(.2,.65,.3,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#1c211e;--rail:#181c19;--soft:#252b26;--ink:#eef0e8;--secondary:#d3dbd0;--muted:#acb8ab;--line:#39443b;--accent:#9bd6ba;--active:#263c31;--active-line:#82c5a7;--example:#24332a;--idea:#213028;--code:#121714;--code-text:#e8eee7}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.78 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul,dl,dd,pre{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.32}
+a{color:var(--accent);text-underline-offset:.22em}
+button{font:inherit;color:inherit}
+:is(a,button,summary):focus-visible{outline:2px solid var(--active-line);outline-offset:3px}
+svg{display:block;flex:none}
+code,pre,.mono{font-family:var(--mono)}
+code{font-size:.88em;overflow-wrap:anywhere}
+p code,li code,dd code,td code{background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--accent)}
+.skip{position:fixed;top:12px;left:12px;transform:translateY(-200%);z-index:70;padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.skip:focus{transform:none}
+.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;background:var(--rail);border-right:1px solid var(--line)}
+.side-head{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.brand{display:flex;flex:1;min-width:0;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{display:grid;place-items:center;flex:0 0 38px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--accent);font:600 .8rem var(--mono)}
+.brand-name{font-weight:600;font-size:.98rem;line-height:1.45}
+.brand-sub{font-size:.75rem;color:var(--muted);line-height:1.45}
+.progress-bar-wrap{padding:10px 18px;border-bottom:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.progress-meta strong{color:var(--accent);font-family:var(--mono);font-weight:600}
+.progress-track{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--active-line);transition:width 200ms var(--ease)}
+.catalog{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 16px}
+.group-title{margin:12px 8px 4px;font-size:.72rem;font-weight:600;color:var(--muted)}
+.nav-link{min-height:36px;display:grid;grid-template-columns:46px minmax(0,1fr) 14px;align-items:center;gap:6px;border:1px solid transparent;border-inline-start:2px solid transparent;border-radius:6px;padding:4px 8px;color:var(--secondary);font-size:.84rem;line-height:1.35;text-decoration:none;transition:background-color 140ms var(--ease),color 140ms var(--ease)}
+.nav-link:hover{background:var(--soft);color:var(--ink)}
+.nav-link[aria-current]{border-inline-start-color:var(--active-line);background:var(--active);color:var(--ink);font-weight:600}
+.nav-id{color:var(--muted);font:.72rem var(--mono)}
+.nav-link[aria-current] .nav-id{color:var(--accent)}
+.nav-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-check{width:8px;height:8px;border-radius:99px;justify-self:end;background:transparent;transition:background-color 140ms var(--ease)}
+.nav-link.is-done .nav-check{background:var(--active-line)}
+.side-foot{margin-top:auto;padding:12px 18px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);line-height:1.55}
+.side-foot strong{color:var(--secondary)}
+.reader{min-width:0}
+.reader-bar{position:sticky;top:0;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px clamp(16px,4vw,48px);background:var(--paper);border-bottom:1px solid var(--line)}
+.reader-path{min-width:0;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.84rem}
+.reader-path strong{color:var(--ink);font-weight:600}
+.reader-controls{display:none;align-items:center;gap:8px}
+.interactive .reader-controls{display:flex}
+.count{min-width:60px;text-align:center;color:var(--muted);font:.82rem var(--mono)}
+.icon-action,.toc-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:8px;color:var(--secondary);text-decoration:none;cursor:pointer;font-weight:500;line-height:1.3}
+.icon-action{width:36px;height:36px}
+.icon-action:hover,.toc-button:hover{background:var(--soft);color:var(--ink)}
+.icon-action[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.toc-button,.close-toc,.scrim{display:none}
+.content{max-width:1016px;padding:28px clamp(20px,5vw,64px) 64px;margin-inline:auto}
+.problem{min-width:0}
+.problem+.problem{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.interactive .problem+.problem{margin-top:0;padding-top:0;border-top:0}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topic{margin-bottom:4px;color:var(--accent);font:.79rem/1.5 var(--mono)}
+.problem-title{font-size:clamp(1.75rem,3.8vw,2.55rem);letter-spacing:-.025em;overflow-wrap:anywhere}
+.english-name{margin-top:4px;color:var(--muted);font-size:.92rem;line-height:1.4}
+.done-toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--secondary);font-size:.82rem;font-weight:500;cursor:pointer;transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease)}
+.done-toggle:hover{background:var(--soft);color:var(--ink)}
+.done-toggle[aria-pressed="true"]{background:var(--active);border-color:var(--active-line);color:var(--accent);font-weight:600}
+.lead{margin-top:16px;color:var(--secondary);font-size:1.02rem;max-width:48em}
+.contract{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:18px;border-block:1px solid var(--line)}
+.contract div{padding:12px 16px 12px 0;min-width:0}
+.contract div+div{border-left:1px solid var(--line);padding-left:16px}
+.contract dt{color:var(--ink);font-size:.83rem;font-weight:600}
+.contract dd{margin-top:4px;color:var(--secondary);font-size:.9rem}
+.intuition-box{margin-top:22px;padding:14px 18px;border:1px solid var(--line);border-inline-start:3px solid var(--active-line);border-radius:8px;background:var(--idea)}
+.intuition-box h2{font-size:.85rem;color:var(--accent);margin-bottom:4px;letter-spacing:.02em}
+.intuition-box p{color:var(--ink);font-size:.95rem;line-height:1.72}
+.block{margin-top:28px}
+.section-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:1.12rem}
+.section-number{font:.76rem var(--mono);color:var(--accent)}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{position:relative;counter-increment:step;padding-left:36px;max-width:50em}
+.steps li+li{margin-top:10px}
+.steps li::before{content:counter(step);position:absolute;inset:2px auto auto 0;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--accent);font:.77rem var(--mono)}
+.worked{margin-top:24px;background:var(--example);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.worked-head{padding:12px 16px 10px}
+.worked-head h2{display:flex;align-items:center;gap:8px;font-size:1.08rem}
+.worked-head p{margin-top:4px;color:var(--secondary);font-size:.9rem}
+.table-wrap{max-width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.55}
+th,td{padding:8px 16px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--secondary);background:var(--soft)}
+td{overflow-wrap:anywhere}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.sample-label{margin-bottom:4px;font-size:.8rem;font-weight:600;color:var(--muted)}
+pre{margin:0;overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:.83rem/1.6 var(--mono);tab-size:4;white-space:pre}
+pre code{font:inherit;overflow-wrap:normal;background:transparent;padding:0;color:inherit}
+.pitfalls{padding-left:20px;color:var(--secondary)}
+.pitfalls li+li{margin-top:8px}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.fold summary{padding:12px 16px;color:var(--ink);cursor:pointer;font-weight:600;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸";color:var(--accent);font-size:.85rem;margin-right:8px;transition:transform 140ms var(--ease)}
+.fold[open] summary::before{transform:rotate(90deg)}
+.fold summary>span:first-child{flex:1}
+.summary-meta{font-weight:400;font-size:.78rem;color:var(--muted)}
+.fold summary:hover{background:var(--soft)}
+.fold-body{padding:0 16px 16px;font-size:.92rem;border-top:1px solid var(--line)}
+.fold-body p+p{margin-top:8px}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 8px;flex-wrap:wrap}
+.solution-source{margin:0;color:var(--muted);font-size:.8rem}
+.copy-btn{padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--secondary);font-size:.78rem;font-weight:500;cursor:pointer;transition:background-color 120ms var(--ease),color 120ms var(--ease)}
+.copy-btn:hover{background:var(--soft);color:var(--ink)}
+.copy-btn.copied{background:var(--active);border-color:var(--active-line);color:var(--accent)}
+.fold-body a{display:inline-block;margin-top:10px}
+.fold pre{background:var(--code);color:var(--code-text);border:0;border-radius:8px;padding:14px 16px;line-height:1.58}
+.en-block{margin-top:20px}
+.en-body{padding:14px 16px 14px;background:var(--soft)}
+.en-slide{margin:0;background:#ffffff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:hidden}
+.en-slide+.en-slide{margin-top:12px}
+.en-slide img{display:block;width:100%;height:auto;max-width:100%}
+.en-footer{margin-top:10px;font-size:.8rem;color:var(--muted)}
+.en-footer a{margin-top:0}
+.exam-mode-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--secondary);font-size:.8rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease)}
+.exam-mode-btn:hover{background:var(--soft);color:var(--ink)}
+.exam-mode-btn[aria-pressed="true"]{background:var(--active);border-color:var(--active-line);color:var(--accent);font-weight:600}
+.exam-mode .study-only{display:none!important}
+.exam-mode .english-name{margin-top:2px;font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.exam-mode .nav-title{display:none}
+.exam-mode .nav-link{grid-template-columns:minmax(0,1fr) 14px}
+.exam-mode .nav-id{font-size:.82rem;color:var(--secondary)}
+.exam-mode .nav-link[aria-current] .nav-id{color:var(--accent)}
+.source-line{margin-top:18px;font-size:.79rem;color:var(--muted)}
+.source-line a{margin-left:8px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{min-width:0;max-width:48%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:.86rem;line-height:1.4}
+.pager a:hover{background:var(--soft)}
+.pager small{display:block;color:var(--muted);margin-bottom:2px;font-size:.71rem}
+.pager .next{margin-inline-start:auto}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:static;height:auto;border-right:0}
+  .interactive .sidebar{position:fixed;z-index:40;inset:0 auto 0 0;width:min(312px,calc(100% - 40px));height:100dvh;visibility:hidden;transform:translateX(-100%);transition:transform 180ms var(--ease)}
+  .interactive .sidebar.open{visibility:visible;transform:none}
+  .interactive .toc-button,.interactive .close-toc{display:inline-flex}
+  .toc-button{padding:8px 10px;min-height:36px;font-size:.83rem}
+  .scrim:not([hidden]){display:block;position:fixed;z-index:30;inset:0;border:0;background:#171f1980;width:100%;height:100%;cursor:pointer}
+  .menu-open{overflow:hidden}
+  .reader-path .course-name,.reader-path .path-divider{display:none}
+  .reader-bar{padding-inline:12px;gap:8px}
+  .content{padding:20px 16px 44px}
+  .count{min-width:52px}
+}
+@media(max-width:520px){
+  .contract,.samples{grid-template-columns:minmax(0,1fr)}
+  .contract div{padding:10px 0}
+  .contract div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .problem-title{font-size:1.72rem}
+  th,td{padding:8px 10px}
+  .reader-path .week{display:none}
+  .pager a{padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lesson">跳到本題內容</a>
+<div class="layout">
+  <aside class="sidebar" id="catalog" aria-label="題目目錄">
+    <div class="side-head">
+      <a class="brand" href="#uva-12019" data-question="uva-12019">
+        <span class="mark" aria-hidden="true">FIN</span>
+        <span><span class="brand-name">計算機實驗</span><br><span class="brand-sub">期末複習 · 20 題</span></span>
+      </a>
+      <button class="icon-action close-toc" type="button" id="close-toc" aria-label="關閉題目目錄"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="progress-bar-wrap" aria-live="polite">
+      <div class="progress-meta"><span>複習進度</span><strong id="done-summary">0 / 20</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="done-fill"></div></div>
+    </div>
+    <nav class="catalog" aria-label="依週次選題">
+<section aria-label="第 10 週"><h2 class="group-title">第 10 週</h2>
+<a class="nav-link" href="#uva-12019" data-question="uva-12019"><span class="nav-id">12019</span><span class="nav-title">2011 年日期求星期幾</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10041" data-question="uva-10041"><span class="nav-id">10041</span><span class="nav-title">維托的家族（中位數最小距離和）</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10190" data-question="uva-10190"><span class="nav-id">10190</span><span class="nav-title">不斷整除直到變 1</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10222" data-question="uva-10222"><span class="nav-id">10222</span><span class="nav-title">鍵盤左移兩格解碼</span><span class="nav-check" aria-hidden="true"></span></a>
+</section>
+<section aria-label="第 11 週"><h2 class="group-title">第 11 週</h2>
+<a class="nav-link" href="#uva-10062" data-question="uva-10062"><span class="nav-id">10062</span><span class="nav-title">字元頻率排序</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10008" data-question="uva-10008"><span class="nav-id">10008</span><span class="nav-title">密碼字母頻率統計</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10038" data-question="uva-10038"><span class="nav-id">10038</span><span class="nav-title">快樂的跳躍者</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10908" data-question="uva-10908"><span class="nav-id">10908</span><span class="nav-title">最大同字元正方形</span><span class="nav-check" aria-hidden="true"></span></a>
+</section>
+<section aria-label="第 12 週"><h2 class="group-title">第 12 週</h2>
+<a class="nav-link" href="#uva-10409" data-question="uva-10409"><span class="nav-id">10409</span><span class="nav-title">滾骰子模擬</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10812" data-question="uva-10812"><span class="nav-id">10812</span><span class="nav-title">猜兩隊比分（和差問題）</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-11461" data-question="uva-11461"><span class="nav-id">11461</span><span class="nav-title">區間完全平方數個數</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-11063" data-question="uva-11063"><span class="nav-id">11063</span><span class="nav-title">B2 數列檢查</span><span class="nav-check" aria-hidden="true"></span></a>
+</section>
+<section aria-label="第 13 週"><h2 class="group-title">第 13 週</h2>
+<a class="nav-link" href="#uva-11417" data-question="uva-11417"><span class="nav-id">11417</span><span class="nav-title">雙層迴圈 GCD 總和</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10235" data-question="uva-10235"><span class="nav-id">10235</span><span class="nav-title">質數與反轉質數（Emirp）</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-948" data-question="uva-948"><span class="nav-id">948</span><span class="nav-title">費氏進位表示法</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10019" data-question="uva-10019"><span class="nav-id">10019</span><span class="nav-title">趣味加密法（十進位／十六進位轉二進位數 1）</span><span class="nav-check" aria-hidden="true"></span></a>
+</section>
+<section aria-label="第 14 週"><h2 class="group-title">第 14 週</h2>
+<a class="nav-link" href="#uva-10170" data-question="uva-10170"><span class="nav-id">10170</span><span class="nav-title">無限房間的旅館</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10642" data-question="uva-10642"><span class="nav-id">10642</span><span class="nav-title">斜線網格步數</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-118" data-question="uva-118"><span class="nav-id">118</span><span class="nav-title">機器人探索與邊界標記</span><span class="nav-check" aria-hidden="true"></span></a>
+<a class="nav-link" href="#uva-10189" data-question="uva-10189"><span class="nav-id">10189</span><span class="nav-title">踩地雷提示地圖</span><span class="nav-check" aria-hidden="true"></span></a>
+</section>
+    </nav>
+    <p class="side-foot"><strong>期末上機考規定</strong><br>第 10–14 週抽 4 題 · 2.5 小時<br>全英文無翻譯 · 鍵盤 ← / → 換題</p>
+  </aside>
+  <button class="scrim" id="scrim" type="button" tabindex="-1" aria-label="關閉題目目錄" hidden></button>
+  <div class="reader" id="reader">
+    <header class="reader-bar">
+      <div class="reader-path">
+        <button class="toc-button" id="open-toc" type="button" aria-controls="catalog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>題目目錄</button>
+        <span class="course-name">期末複習講義</span><span class="path-divider" aria-hidden="true">/</span><strong class="week" id="current-week">第 10 週</strong>
+      </div>
+      <nav class="reader-controls" aria-label="本題位置與切換">
+        <button class="exam-mode-btn" id="exam-mode-btn" type="button" aria-pressed="false" title="隱藏中文解析與程式碼，模擬英文上機考讀題">只看英文題</button>
+        <a class="icon-action" id="go-prev" aria-label="上一題" aria-disabled="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+        <span class="count" id="current-count">01 / 20</span>
+        <a class="icon-action" id="go-next" href="#uva-10041" data-question="uva-10041" aria-label="下一題"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a>
+      </nav>
+    </header>
+    <main class="content" id="lesson" tabindex="-1">
+      <article class="problem" id="uva-12019" data-lab="10" aria-labelledby="title-12019">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 12019<span class="study-only"> · 查表累加天數、取餘數 % 7</span></p>
+              <h1 class="problem-title study-only" id="title-12019" tabindex="-1">2011 年日期求星期幾</h1>
+              <p class="english-name" lang="en">Doom&#x27;s Day Algorithm</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-12019" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">已知 2011 年不是閏年（2 月只有 28 天），且 2011 年 1 月 1 日是星期六。輸入 2011 年的某個「月、日」，輸出這一天是星期幾的英文全名。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_12019_1.png" alt="UVa 12019 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_12019_2.png" alt="UVa 12019 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/120/12019.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>8
+1 6
+2 28
+4 5
+5 26
+8 1
+11 1
+12 25
+12 31</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">Thursday
+Monday
+Tuesday
+Thursday
+Monday
+Tuesday
+Sunday
+Saturday</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是一個整數 <code>testCases</code> 代表測資筆數；接下來每行兩個整數 <code>month day</code>，代表 2011 年的合法日期。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出對應的英文星期名稱（首字大寫），例如 <code>Saturday</code>、<code>Monday</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-12019">
+            <h2 id="idea-12019">核心思路</h2>
+            <p>把任何日期換算成「從 2011/1/1 過了幾天」，再除以 7 取餘數即可直接查表。因為 1/1 是星期六，所以把 <code>weekdays[0]</code> 設成 <code>"Saturday"</code>，餘數 0 就直接對應星期六，完全不用再做偏移加減。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>先建兩張常數表：<code>daysInMonth[]</code> 存 1～12 月的天數（索引 0 補 <code>0</code>，讓 <code>daysInMonth[1]</code> 直接對應 1 月的 31 天，2 月為 28 天）；<code>weekdays[]</code> 從 <code>"Saturday"</code> 排到 <code>"Friday"</code>。</li><li>讀入 <code>month</code> 和 <code>day</code> 後，先把 <code>daysSinceJan1</code> 設為 <code>day - 1</code>（當月從 1 號算起過了幾天；例如 1/1 自己過了 0 天）。</li><li>用迴圈 <code>for (int m = 1; m &lt; month; ++m)</code> 把前面每個完整月份的天數 <code>daysInMonth[m]</code> 累加進 <code>daysSinceJan1</code>。</li><li>最後 <code>daysSinceJan1 % 7</code> 就是距離星期六的位移量，直接印出 <code>weekdays[daysSinceJan1 % 7]</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-12019">
+            <div class="worked-head"><h2 id="example-12019"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>算 2011 年 4 月 4 日是星期幾（題目給的經典 Doomsday）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-12019"><thead><tr><th scope="col">步驟</th><th scope="col">計算式</th><th scope="col">daysSinceJan1</th><th scope="col">說明</th></tr></thead><tbody><tr><td>初始（當月位移）</td><td><code>day - 1</code> = 4 − 1</td><td>3</td><td>4/1 到 4/4 過了 3 天</td></tr><tr><td>加 1 月（m = 1）</td><td>3 + 31</td><td>34</td><td>補上完整 1 月</td></tr><tr><td>加 2 月（m = 2）</td><td>34 + 28</td><td>62</td><td>2011 非閏年，2 月 28 天</td></tr><tr><td>加 3 月（m = 3）</td><td>62 + 31</td><td>93</td><td>補上完整 3 月</td></tr><tr><td>取餘數查表</td><td><code>93 % 7</code> = 2</td><td>weekdays[2]</td><td>0=Sat, 1=Sun, 2=<strong>Monday</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><code>weekdays[]</code> 陣列一定要從 <code>"Saturday"</code> 開始排（因為 2011/1/1 是星期六），而且拼字（特別是 <code>Wednesday</code>、<code>Thursday</code>、<code>Tuesday</code>）與首字大寫不能錯。</li><li><code>daysSinceJan1</code> 初值是 <code>day - 1</code>，不是 <code>day</code>；如果是 <code>day</code>，1/1 算出來餘數會變成 1（誤印成 Sunday）。</li><li>迴圈條件是 <code>m &lt; month</code>（不含當月），別不小心寫成 <code>m &lt;= month</code>。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 10 週講義，第 7 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 10 週講義，第 7 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-12019">複製程式碼</button>
+                </div>
+                <pre><code id="code-12019">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    const int daysInMonth[] = {
+        0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
+    };
+
+    const string weekdays[] = {
+        &quot;Saturday&quot;, &quot;Sunday&quot;, &quot;Monday&quot;, &quot;Tuesday&quot;,
+        &quot;Wednesday&quot;, &quot;Thursday&quot;, &quot;Friday&quot;
+    };
+
+    int testCases;
+    cin &gt;&gt; testCases;
+
+    while (testCases--) {
+        int month, day;
+        cin &gt;&gt; month &gt;&gt; day;
+
+        int daysSinceJan1 = day - 1;
+
+        for (int m = 1; m &lt; month; ++m) {
+            daysSinceJan1 += daysInMonth[m];
+        }
+
+        cout &lt;&lt; weekdays[daysSinceJan1 % 7] &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 10 週講義，第 1 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/120/12019.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="next" href="#uva-10041" data-question="uva-10041"><span><small>下一題 · UVa 10041</small><span class="study-only">維托的家族（中位數最小距離和）</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10041" data-lab="10" aria-labelledby="title-10041">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10041<span class="study-only"> · 排序 sort、中位數性質</span></p>
+              <h1 class="problem-title study-only" id="title-10041" tabindex="-1">維托的家族（中位數最小距離和）</h1>
+              <p class="english-name" lang="en">Vito&#x27;s Family</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10041" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">一條直線街道上住著 <code>n</code> 位親戚，給你每個人的門牌號碼。維托要選一個位置買房子，使得他到所有親戚家的距離總和最小，求這個最小距離和。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10041_1.png" alt="UVa 10041 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10041_2.png" alt="UVa 10041 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/100/10041.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>2
+2 2 4
+3 2 4 6</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">2
+4</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資筆數 <code>testCases</code>。每筆測資先給一個整數 <code>n</code>（親戚數），接著給 <code>n</code> 個門牌號碼（可能有重複，且未排序）。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出一行整數，表示最小距離總和。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10041">
+            <h2 id="idea-10041">核心思路</h2>
+            <p>在一維數線上，讓所有點到某一點的距離絕對值總和 <code>Σ|x_i - m|</code> 最小的位置，就是數列的「中位數」（不是平均數！）。把門牌由小到大排序後，取正中間的 <code>addresses[n / 2]</code> 當新家位置，再把每個點到中位數的距離加起來就結束了。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>先讀入親戚數量 <code>n</code>，建立 <code>vector&lt;int&gt; addresses(n)</code> 並把所有門牌讀進去。</li><li>呼叫 <code>sort(addresses.begin(), addresses.end())</code> 由小到大排序（記得引入 <code>&lt;algorithm&gt;</code>）。</li><li>取出中位數 <code>int median = addresses[n / 2]</code>（不管 <code>n</code> 是奇數還是偶數，取 <code>addresses[n / 2]</code> 都能得到最小距離總和）。</li><li>走訪整個 <code>addresses</code>，累加 <code>abs(address - median)</code> 到 <code>totalDistance</code>，最後輸出。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10041">
+            <div class="worked-head"><h2 id="example-10041"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>門牌 [2, 4, 6] 排序後找中位數與距離和</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10041"><thead><tr><th scope="col">步驟</th><th scope="col">內容</th><th scope="col">結果</th></tr></thead><tbody><tr><td>排序門牌</td><td><code>addresses</code>（n = 3）</td><td>[2, 4, 6]</td></tr><tr><td>取中位數</td><td><code>addresses[3 / 2]</code> = <code>addresses[1]</code></td><td><code>median = 4</code></td></tr><tr><td>算各點距離</td><td>|2−4| + |4−4| + |6−4| = 2 + 0 + 2</td><td><strong>4</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>最常見錯誤是算「平均數」而非「中位數」——舉例 <code>[1, 2, 100]</code>，平均數是 34（距離和 131），中位數是 2（距離和 99），只有中位數才保證最小！</li><li>偶數個親戚（如 <code>[2, 4]</code>）時，選 2、3、4 距離和都一樣是 2，所以直接取 <code>addresses[n / 2]</code> 不必算兩個中間值的平均。</li><li>別忘了標頭檔 <code>&lt;algorithm&gt;</code>（給 <code>sort</code>）、<code>&lt;cstdlib&gt;</code>（給 <code>abs</code>）與 <code>&lt;vector&gt;</code>。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 10 週講義，第 14 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 10 週講義，第 14 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10041">複製程式碼</button>
+                </div>
+                <pre><code id="code-10041">#include &lt;algorithm&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    int testCases;
+    cin &gt;&gt; testCases;
+
+    while (testCases--) {
+        int n;
+        cin &gt;&gt; n;
+
+        vector&lt;int&gt; addresses(n);
+        for (int&amp; address : addresses) {
+            cin &gt;&gt; address;
+        }
+
+        sort(addresses.begin(), addresses.end());
+        int median = addresses[n / 2];
+
+        int totalDistance = 0;
+        for (int address : addresses) {
+            totalDistance += abs(address - median);
+        }
+
+        cout &lt;&lt; totalDistance &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 10 週講義，第 8 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/100/10041.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-12019" data-question="uva-12019"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 12019</small><span class="study-only">2011 年日期求星期幾</span></span></a><a class="next" href="#uva-10190" data-question="uva-10190"><span><small>下一題 · UVa 10190</small><span class="study-only">不斷整除直到變 1</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10190" data-lab="10" aria-labelledby="title-10190">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10190<span class="study-only"> · 邊界判斷、vector 暫存、格式控制</span></p>
+              <h1 class="problem-title study-only" id="title-10190" tabindex="-1">不斷整除直到變 1</h1>
+              <p class="english-name" lang="en">Divide, But Not Quite Conquer!</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10190" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你兩個非負整數 <code>n</code> 和 <code>m</code>，把 <code>n</code> 一直除以 <code>m</code>。如果每一步都剛好整除、數列嚴格遞減而且最後能剛好除到 <code>1</code>，就印出整個過程；否則印 <code>Boring!</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10190_1.png" alt="UVa 10190 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10190_2.png" alt="UVa 10190 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/101/10190.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>125 5
+30 3
+80 2
+81 3</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">125 25 5 1
+Boring!
+Boring!
+81 27 9 3 1</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行兩個非負整數 <code>n m</code>（小於 2,000,000,000），讀到 EOF 結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>若符合條件，印出從 <code>n</code> 到 <code>1</code> 的序列（數字間一個空白，行尾無多餘空白）；否則印 <code>Boring!</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10190">
+            <h2 id="idea-10190">核心思路</h2>
+            <p>因為事先不知道能不能一路整除到 1，不能邊除邊印，必須先把過程存進 <code>vector</code>。另外要先擋掉 <code>n &lt;= 1 || m &lt;= 1</code> 的陷阱（不然除以 0 會當機、除以 1 會無窮迴圈，而 <code>n=1</code> 也沒有嚴格遞減到 1）。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>用 <code>while (cin &gt;&gt; n &gt;&gt; m)</code> 讀到 EOF；先檢查 <code>if (n &lt;= 1 || m &lt;= 1)</code>，成立就直接印 <code>Boring!</code> 並 <code>continue</code>。</li><li>建立 <code>vector&lt;long long&gt; sequence</code>，先把起始值 <code>n</code> 推進去。</li><li>只要 <code>n &gt; 1 &amp;&amp; n % m == 0</code>，就把 <code>n /= m</code> 並 <code>push_back(n)</code> 記錄下來。</li><li>迴圈結束後檢查 <code>if (n != 1)</code>，代表中途遇到不能整除，印 <code>Boring!</code> 並 <code>continue</code>。</li><li>若順利除到 1，先印 <code>sequence.front()</code>，後面每項前面加一個空白 <code>' '</code>，確保行尾不會多出空格。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10190">
+            <div class="worked-head"><h2 id="example-10190"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>比較兩組輸入：125 5（成功）vs 30 3（失敗）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10190"><thead><tr><th scope="col">測資</th><th scope="col">迴圈過程（sequence）</th><th scope="col">迴圈結束時的 n</th><th scope="col">輸出</th></tr></thead><tbody><tr><td><code>125 5</code></td><td>125 → 25 → 5 → 1</td><td><code>n == 1</code></td><td><code>125 25 5 1</code></td></tr><tr><td><code>30 3</code></td><td>30 → 10（10 % 3 != 0 停止）</td><td><code>n == 10 != 1</code></td><td><code>Boring!</code></td></tr><tr><td><code>1 5</code> 或 <code>8 1</code></td><td>一開始就觸發 <code>n &lt;= 1 || m &lt;= 1</code></td><td>直接跳過</td><td><code>Boring!</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>一定要特判 <code>n &lt;= 1 || m &lt;= 1</code></strong>：若沒擋 <code>m == 0</code> 會除以零 Runtime Error；沒擋 <code>m == 1</code> 會進入無窮迴圈 TLE；而 <code>n == 0</code> 或 <code>n == 1</code> 依題意也要印 <code>Boring!</code>。</li><li>輸出字樣是 <code>Boring!</code>，開頭大寫 <code>B</code> 且結尾有驚嘆號 <code>!</code>。</li><li>序列最後一個數字 <code>1</code> 後面不能有空白，所以老師先印 <code>sequence.front()</code>，之後改印 <code>' ' &lt;&lt; sequence[i]</code>。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 10 週講義，第 21 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 10 週講義，第 21 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10190">複製程式碼</button>
+                </div>
+                <pre><code id="code-10190">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    long long n, m;
+
+    while (cin &gt;&gt; n &gt;&gt; m) {
+        if (n &lt;= 1 || m &lt;= 1) {
+            cout &lt;&lt; &quot;Boring!\n&quot;;
+            continue;
+        }
+
+        vector&lt;long long&gt; sequence;
+        sequence.push_back(n);
+
+        while (n &gt; 1 &amp;&amp; n % m == 0) {
+            n /= m;
+            sequence.push_back(n);
+        }
+
+        if (n != 1) {
+            cout &lt;&lt; &quot;Boring!\n&quot;;
+            continue;
+        }
+
+        cout &lt;&lt; sequence.front();
+        for (size_t i = 1; i &lt; sequence.size(); ++i) {
+            cout &lt;&lt; &#x27; &#x27; &lt;&lt; sequence[i];
+        }
+        cout &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 10 週講義，第 15 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/101/10190.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10041" data-question="uva-10041"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10041</small><span class="study-only">維托的家族（中位數最小距離和）</span></span></a><a class="next" href="#uva-10222" data-question="uva-10222"><span><small>下一題 · UVa 10222</small><span class="study-only">鍵盤左移兩格解碼</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10222" data-lab="10" aria-labelledby="title-10222">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10222<span class="study-only"> · 字串查表 find、大小寫轉換 tolower</span></p>
+              <h1 class="problem-title study-only" id="title-10222" tabindex="-1">鍵盤左移兩格解碼</h1>
+              <p class="english-name" lang="en">Decode the Mad man</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10222" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">打字的人把雙手放在鍵盤上不小心往右偏了兩格。給你一段密文，請把每個字元轉小寫後，在標準 QWERTY 鍵盤上往左移 2 格還原成原文（空白保持不變）。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10222_1.png" alt="UVa 10222 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10222_2.png" alt="UVa 10222 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/102/10222.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>k[r dyt I[o</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">how are you</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>輸入密文字串（包含英文字母、標點與空白）。</dd></div>
+            <div><dt>輸出重點</dt><dd>輸出解碼後的全部小寫明文。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10222">
+            <h2 id="idea-10222">核心思路</h2>
+            <p>把標準英文鍵盤的四排按鍵照順序寫成 4 個字串。對密文裡的每個字元，先用 <code>tolower</code> 轉小寫，再去這 4 排字串裡用 <code>row.find(ch)</code> 找它的位置；找到而且位置 <code>&gt;= 2</code>，就直接換成 <code>row[position - 2]</code>，空白或找不到的字元則原封不動。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>把鍵盤四排存進 <code>const string keyboard[]</code>：<code>"`1234567890-="</code>、<code>"qwertyuiop[]\\"</code>（反斜線要寫兩個 <code>\\</code>）、<code>"asdfghjkl;'"</code>、<code>"zxcvbnm,./"</code>。</li><li>用 <code>getline(cin, message)</code> 讀入整行（因為句子裡有空白，不能用 <code>cin &gt;&gt;</code>）。</li><li>逐字用參考 <code>for (char&amp; ch : message)</code> 處理，先把 <code>ch</code> 轉成小寫（先轉 <code>unsigned char</code> 再丟進 <code>tolower</code> 是 C++ 安全寫法）。</li><li>在 <code>keyboard</code> 的每一排用 <code>row.find(ch)</code> 找索引 <code>position</code>；只要 <code>position != string::npos &amp;&amp; position &gt;= 2</code>，就把 <code>ch</code> 改為 <code>row[position - 2]</code> 並 <code>break</code>。</li><li>全部字元原地替換完成後，印出 <code>message</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10222">
+            <div class="worked-head"><h2 id="example-10222"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤 &quot;k[r dyt I[o&quot; 的前幾個字元如何解碼</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10222"><thead><tr><th scope="col">原字元</th><th scope="col">轉小寫</th><th scope="col">所在鍵盤排與索引</th><th scope="col">往左 2 格（position - 2）</th></tr></thead><tbody><tr><td><code>k</code></td><td><code>k</code></td><td>第 3 排 <code>asdfghjkl;'</code>，index 7</td><td>index 5 → <code>h</code></td></tr><tr><td><code>[</code></td><td><code>[</code></td><td>第 2 排 <code>qwertyuiop[]\</code>，index 10</td><td>index 8 → <code>o</code></td></tr><tr><td><code>r</code></td><td><code>r</code></td><td>第 2 排 <code>qwertyuiop[]\</code>，index 3</td><td>index 1 → <code>w</code></td></tr><tr><td>空白</td><td>空白</td><td>四排皆找不到（<code>npos</code>）</td><td>保持空白</td></tr><tr><td><code>I</code></td><td><code>i</code></td><td>第 2 排，index 7</td><td>index 5 → <code>y</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>第 2 排鍵盤最後的反斜線 <code>\</code> 在 C++ 字串字面值裡一定要寫成 <code>\\</code>，否則會把後面的雙引號吃掉造成編譯錯誤！</li><li>題目說所有輸入字母（包含大寫如 <code>I</code>）解碼後一律輸出小寫，所以務必先 <code>tolower</code> 再去小寫鍵盤表找。</li><li><strong>單行輸入說明</strong>：英文原題明確寫 <em>The input file will contain only one test case i.e. the encoded message.</em>，所以老師程式只呼叫一次 <code>getline(cin, message)</code> 讀一行即可；但如果遇到多行測資環境，只要外層包成 <code>while (getline(cin, message))</code> 就好。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 10 週講義，第 28 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 10 週講義，第 28 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10222">複製程式碼</button>
+                </div>
+                <pre><code id="code-10222">#include &lt;cctype&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    const string keyboard[] = {
+        &quot;`1234567890-=&quot;,
+        &quot;qwertyuiop[]\\&quot;,
+        &quot;asdfghjkl;&#x27;&quot;,
+        &quot;zxcvbnm,./&quot;
+    };
+
+    string message;
+    getline(cin, message);
+
+    for (char&amp; ch : message) {
+        ch = static_cast&lt;char&gt;(tolower(static_cast&lt;unsigned char&gt;(ch)));
+
+        for (const string&amp; row : keyboard) {
+            size_t position = row.find(ch);
+
+            if (position != string::npos &amp;&amp; position &gt;= 2) {
+                ch = row[position - 2];
+                break;
+            }
+        }
+    }
+
+    cout &lt;&lt; message &lt;&lt; &#x27;\n&#x27;;
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 10 週講義，第 22 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/102/10222.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10190" data-question="uva-10190"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10190</small><span class="study-only">不斷整除直到變 1</span></span></a><a class="next" href="#uva-10062" data-question="uva-10062"><span><small>下一題 · UVa 10062</small><span class="study-only">字元頻率排序</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10062" data-lab="11" aria-labelledby="title-10062">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10062<span class="study-only"> · ASCII 計數陣列、雙層迴圈代替排序</span></p>
+              <h1 class="problem-title study-only" id="title-10062" tabindex="-1">字元頻率排序</h1>
+              <p class="english-name" lang="en">Tell me the frequencies!</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10062" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">讀入多行文字，統計每一行裡各個 ASCII 字元（32～127）出現的次數。輸出「ASCII 碼 次數」，順序為：出現次數由小到大；若次數相同，ASCII 碼由大到小。兩組測資之間空一行。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10062_1.png" alt="UVa 10062 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10062_2.png" alt="UVa 10062 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/100/10062.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>AAABBC
+122333</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">67 1
+66 2
+65 3
+
+49 1
+50 2
+51 3</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>多筆測資，每行一個字串（長度最多 1000），讀到 EOF 為止。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出若干行 <code>ASCII碼 次數</code>；測資與測資之間空一行，最後一筆後面不要多空行。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10062">
+            <h2 id="idea-10062">核心思路</h2>
+            <p>不用寫複雜的 <code>struct</code> 和自訂 <code>sort</code>！老師用「計數陣列 + 雙層迴圈控制順序」：外層照「次數 <code>i</code> 從 1 跑到字串長度」，內層照「ASCII 碼 <code>j</code> 從 127 倒著跑到 32」，只要 <code>count[j] == i</code> 就印出來——天生自動滿足「次數升冪、ASCII 降冪」！</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>用 <code>while (getline(cin, s))</code> 一次讀一整行，每組重新開一個 <code>int count[128] = {0};</code> 把次數歸零。</li><li>跑 <code>for (int i = 0; i &lt; s.length(); i++)</code>，執行 <code>count[s[i]]++</code>，把每個字元對應 ASCII 格子的次數加一。</li><li>處理測資間的空行：用 <code>Case</code> 記錄目前是第幾組，只有 <code>if (Case &gt; 0)</code> 才先印一個 <code>cout &lt;&lt; endl;</code>，然後 <code>Case++</code>（這樣第一組前面不空行，最後一組後面也不會多空行）。</li><li>外層 <code>i</code> 從 <code>1</code> 到 <code>s.length()</code>（次數小到大），內層 <code>j</code> 從 <code>127</code> 降到 <code>32</code>（ASCII 大到小），只要 <code>count[j] == i</code> 就印出 <code>j &lt;&lt; " " &lt;&lt; count[j]</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10062">
+            <div class="worked-head"><h2 id="example-10062"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤第一組 &quot;AAABBC&quot; 的雙層輸出順序</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10062"><thead><tr><th scope="col">外層次數 i</th><th scope="col">內層 j (127 → 32) 符合 count[j] == i</th><th scope="col">輸出行</th></tr></thead><tbody><tr><td><code>i = 1</code></td><td>只有 <code>'C'</code> (ASCII 67) 出現 1 次</td><td><code>67 1</code></td></tr><tr><td><code>i = 2</code></td><td>只有 <code>'B'</code> (ASCII 66) 出現 2 次</td><td><code>66 2</code></td></tr><tr><td><code>i = 3</code></td><td>只有 <code>'A'</code> (ASCII 65) 出現 3 次</td><td><code>65 3</code></td></tr><tr><td><code>i = 4..6</code></td><td>沒有字元出現這麼多次</td><td>（無）</td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>這題的排序方向容易跟 10008 搞混！</strong> 10062 是「次數小→大、ASCII 大→小」（<code>i++</code>、<code>j--</code>）；10008 是「次數大→小、字母 A→Z」（<code>i--</code>、<code>j++</code>）。</li><li>空行規則是「兩筆測資<strong>之間</strong>空一行」，所以老師用 <code>if (Case &gt; 0) cout &lt;&lt; endl;</code> 寫在印資料前，才不會在最後多印一行導致 PE（Presentation Error）。</li><li>ASCII 可列印字元是 <code>32</code>（空白）到 <code>127</code>，內層終止條件要寫 <code>j &gt;= 32</code>，順便避開換行符 <code>\r</code> (13)。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 11 週講義，第 8 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 11 週講義，第 8 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10062">複製程式碼</button>
+                </div>
+                <pre><code id="code-10062">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main(){
+    string s;
+    int Case = 0;
+
+    while (getline(cin, s)){
+        int count[128] = {0};
+
+        for (int i = 0; i &lt; s.length(); i++){
+            count[s[i]]++;
+        }
+
+        if (Case &gt; 0){
+            cout &lt;&lt; endl;
+        }
+        Case++;
+
+        for (int i = 1; i &lt;= s.length(); i++){
+            for (int j = 127; j &gt;= 32; j--){
+                if (count[j] == i){
+                    cout &lt;&lt; j &lt;&lt; &quot; &quot; &lt;&lt; count[j] &lt;&lt; endl;
+                }
+            }
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 11 週講義，第 2 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/100/10062.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10222" data-question="uva-10222"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10222</small><span class="study-only">鍵盤左移兩格解碼</span></span></a><a class="next" href="#uva-10008" data-question="uva-10008"><span><small>下一題 · UVa 10008</small><span class="study-only">密碼字母頻率統計</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10008" data-lab="11" aria-labelledby="title-10008">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10008<span class="study-only"> · 26 字母計數、cin.ignore()、免排序雙層迴圈</span></p>
+              <h1 class="problem-title study-only" id="title-10008" tabindex="-1">密碼字母頻率統計</h1>
+              <p class="english-name" lang="en">What&#x27;s Cryptanalysis?</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10008" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你 <code>n</code> 行英文文字，不分大小寫統計每個英文字母 <code>A</code>～<code>Z</code> 出現的總次數（忽略數字、標點與空白）。依次數由大到小輸出，次數相同則依字母順序 <code>A</code>→<code>Z</code> 輸出，沒出現的字母不印。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10008_1.png" alt="UVa 10008 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10008_2.png" alt="UVa 10008 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/100/10008.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>3
+This is a test.
+Count me 1 2 3 4 5.
+Wow!!!! Is this question easy?</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">S 7
+T 6
+I 5
+E 4
+O 3
+A 2
+H 2
+N 2
+U 2
+W 2
+C 1
+M 1
+Q 1
+Y 1</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是行數 <code>n</code>，接著有 <code>n</code> 行任意文字。</dd></div>
+            <div><dt>輸出重點</dt><dd>每行印出「大寫字母 次數」，次數高到低、字母 A 到 Z，只印次數 ≥ 1 的字母。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10008">
+            <h2 id="idea-10008">核心思路</h2>
+            <p>跟上一題一樣用「26 格陣列 + 雙層迴圈」免寫 <code>sort</code>！把大小寫字母統一壓到 <code>count[0..25]</code>，找出最大出現次數 <code>maxCount</code>，再讓外層從 <code>maxCount</code> 倒數到 <code>1</code>、內層從 <code>0</code> 走到 <code>25</code>，自然就是「次數降冪、字母升冪」。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>宣告 <code>int count[26] = {0};</code> 紀錄 A～Z 的次數。先讀 <code>cin &gt;&gt; n;</code> 後，<strong>一定要接 <code>cin.ignore();</code></strong> 把行尾的換行符吃掉，否則第一個 <code>getline</code> 會讀到空字串！</li><li>跑 <code>n</code> 次 <code>getline(cin, s)</code>；對每個字元 <code>s[j]</code>：若在 <code>'A'..'Z'</code> 就 <code>count[s[j] - 'A']++</code>；若在 <code>'a'..'z'</code> 就 <code>count[s[j] - 'a']++</code>；其他字元（空白、數字、標點）都不理會。</li><li>掃一次 <code>count[0..25]</code> 找出最大次數 <code>maxCount</code>。</li><li>外層 <code>i</code> 從 <code>maxCount</code> 遞減到 <code>1</code>（不含 0，所以沒出現的字母不會印），內層 <code>j</code> 從 <code>0</code> 遞增到 <code>25</code>（A 到 Z）；若 <code>count[j] == i</code> 就印 <code>char(j + 'A') &lt;&lt; " " &lt;&lt; count[j]</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10008">
+            <div class="worked-head"><h2 id="example-10008"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例 3 行文字中次數最高的幾個字母</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10008"><thead><tr><th scope="col">步驟</th><th scope="col">變數 / 條件</th><th scope="col">結果</th></tr></thead><tbody><tr><td><code>cin &gt;&gt; n; cin.ignore();</code></td><td><code>n = 3</code>，吃掉 <code>3</code> 後的 <code>\n</code></td><td>準備讀 3 行全文</td></tr><tr><td>累加大小寫字母</td><td>例如 <code>'S'</code> 和 <code>'s'</code> 都算進 <code>count[18]</code></td><td>S=7, T=6, I=5, E=4, O=3, ...</td></tr><tr><td>求 <code>maxCount</code></td><td>掃過 0..25</td><td><code>maxCount = 7</code></td></tr><tr><td>外層 <code>i = 7 → 1</code>，內層 <code>j = 0 → 25</code></td><td><code>i=2</code> 時依序命中 A, H, N, U, W</td><td>自動依 A→Z 順序印出</td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>忘記寫 <code>cin.ignore()</code></strong>：<code>cin &gt;&gt; n</code> 會把換行符號留在緩衝區，導致 <code>getline</code> 少讀最後一行文字！</li><li>印字母時必須寫 <code>char(j + 'A')</code>（轉型成 <code>char</code>），如果只寫 <code>j + 'A'</code>，C++ 會把結果當整數印出 ASCII 數字（如 65）！</li><li>外層條件是 <code>i &gt; 0</code>（不是 <code>i &gt;= 0</code>），才能跳過出現 0 次的字母。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 11 週講義，第 15 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 11 週講義，第 15 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10008">複製程式碼</button>
+                </div>
+                <pre><code id="code-10008">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main(){
+    int n;
+    string s;
+    int count[26] = {0};
+    int maxCount = 0;
+
+    cin &gt;&gt; n;
+    cin.ignore();
+
+    for (int i = 0; i &lt; n; i++){
+        getline(cin, s);
+
+        for (int j = 0; j &lt; s.length(); j++){
+            if (s[j] &gt;= &#x27;A&#x27; &amp;&amp; s[j] &lt;= &#x27;Z&#x27;){
+                count[s[j] - &#x27;A&#x27;]++;
+            }
+            else if (s[j] &gt;= &#x27;a&#x27; &amp;&amp; s[j] &lt;= &#x27;z&#x27;){
+                count[s[j] - &#x27;a&#x27;]++;
+            }
+        }
+    }
+
+    for (int i = 0; i &lt; 26; i++){
+        if (count[i] &gt; maxCount){
+            maxCount = count[i];
+        }
+    }
+
+    for (int i = maxCount; i &gt; 0; i--){
+        for (int j = 0; j &lt; 26; j++){
+            if (count[j] == i){
+                cout &lt;&lt; char(j + &#x27;A&#x27;) &lt;&lt; &quot; &quot; &lt;&lt; count[j] &lt;&lt; endl;
+            }
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 11 週講義，第 9 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/100/10008.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10062" data-question="uva-10062"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10062</small><span class="study-only">字元頻率排序</span></span></a><a class="next" href="#uva-10038" data-question="uva-10038"><span><small>下一題 · UVa 10038</small><span class="study-only">快樂的跳躍者</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10038" data-lab="11" aria-labelledby="title-10038">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10038<span class="study-only"> · 相鄰差值、計數陣列檢查 1..n-1</span></p>
+              <h1 class="problem-title study-only" id="title-10038" tabindex="-1">快樂的跳躍者</h1>
+              <p class="english-name" lang="en">Jolly Jumpers</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10038" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">一個長度為 <code>n</code> 的整數數列，如果所有相鄰兩項的差絕對值剛好包含 <code>1</code> 到 <code>n - 1</code> 的每個整數（各出現一次），就稱為 <code>Jolly</code>，否則為 <code>Not jolly</code>。只有 1 個數的數列定義為 <code>Jolly</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10038_1.png" alt="UVa 10038 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10038_2.png" alt="UVa 10038 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/100/10038.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>4 1 4 2 3
+5 1 4 2 -1 6</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">Jolly
+Not jolly</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行先給整數 <code>n</code>（<code>n &lt;= 3000</code>），後面跟著 <code>n</code> 個整數；讀到 EOF 為止。</dd></div>
+            <div><dt>輸出重點</dt><dd>每組輸出 <code>Jolly</code> 或 <code>Not jolly</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10038">
+            <h2 id="idea-10038">核心思路</h2>
+            <p>長度 <code>n</code> 的數列剛好有 <code>n - 1</code> 個相鄰差值，要涵蓋 <code>1 ~ n - 1</code> 全部，等價於「1 到 n-1 每個數字都恰好出現 1 次」。所以開一個 <code>count[3000]</code> 記錄落在合法範圍 <code>[1, n-1]</code> 的差值次數，最後檢查 <code>count[1..n-1]</code> 是否全等於 1 就好。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>每組讀入 <code>n</code>，準備 <code>int a[3000]</code> 存數列、<code>int count[3000] = {0}</code> 記差值次數、<code>bool jolly = true</code>。</li><li>讀入 <code>a[0]</code> 到 <code>a[n - 1]</code>。</li><li>跑 <code>i = 0</code> 到 <code>n - 2</code>，計算相鄰差 <code>int diff = abs(a[i] - a[i + 1])</code>。先確認 <code>diff &gt;= 1 &amp;&amp; diff &lt; n</code>（防止陣列越界！），才執行 <code>count[diff]++</code>。</li><li>跑 <code>i = 1</code> 到 <code>n - 1</code>，只要有一個 <code>count[i] != 1</code>（可能是 0 次或重複出現），就把 <code>jolly = false</code> 並 <code>break</code>。</li><li>依 <code>jolly</code> 印出 <code>"Jolly"</code> 或 <code>"Not jolly"</code>（若 <code>n == 1</code>，檢查迴圈不會執行，直接維持 <code>true</code> 印 <code>Jolly</code>）。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10038">
+            <div class="worked-head"><h2 id="example-10038"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>比較 4 1 4 2 3（Jolly）與 5 1 4 2 -1 6（Not jolly）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10038"><thead><tr><th scope="col">輸入數列</th><th scope="col">相鄰絕對差 diff</th><th scope="col">count[1..n-1]</th><th scope="col">判定</th></tr></thead><tbody><tr><td><code>4: 1, 4, 2, 3</code></td><td>|1−4|=3, |4−2|=2, |2−3|=1</td><td>count[1]=1, [2]=1, [3]=1</td><td><strong>Jolly</strong></td></tr><tr><td><code>5: 1, 4, 2, -1, 6</code></td><td>3, 2, 3, 7（7 超界忽略）</td><td>count[1]=0, [2]=1, [3]=2, [4]=0</td><td><strong>Not jolly</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>一定要先判斷 <code>diff &gt;= 1 &amp;&amp; diff &lt; n</code> 才能寫 <code>count[diff]++</code></strong>！差值可能大於 3000（如 100000），直接拿來當索引會陣列越界當機。</li><li>注意輸出大小寫：是 <code>Not jolly</code>（小寫 <code>j</code>），不是 <code>Not Jolly</code>！</li><li>記得引入 <code>&lt;cstdlib&gt;</code> 以使用 <code>abs()</code>，且每組測資 <code>count</code> 都要歸零。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 11 週講義，第 22 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 11 週講義，第 22 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10038">複製程式碼</button>
+                </div>
+                <pre><code id="code-10038">#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+
+int main(){
+    int n;
+
+    while (cin &gt;&gt; n){
+        int a[3000];
+        int count[3000] = {0};
+        bool jolly = true;
+
+        for (int i = 0; i &lt; n; i++){
+            cin &gt;&gt; a[i];
+        }
+
+        for (int i = 0; i &lt; n - 1; i++){
+            int diff = abs(a[i] - a[i + 1]);
+
+            if (diff &gt;= 1 &amp;&amp; diff &lt; n){
+                count[diff]++;
+            }
+        }
+
+        for (int i = 1; i &lt; n; i++){
+            if (count[i] != 1){
+                jolly = false;
+                break;
+            }
+        }
+
+        if (jolly){
+            cout &lt;&lt; &quot;Jolly&quot; &lt;&lt; endl;
+        }
+        else{
+            cout &lt;&lt; &quot;Not jolly&quot; &lt;&lt; endl;
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 11 週講義，第 16 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/100/10038.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10008" data-question="uva-10008"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10008</small><span class="study-only">密碼字母頻率統計</span></span></a><a class="next" href="#uva-10908" data-question="uva-10908"><span><small>下一題 · UVa 10908</small><span class="study-only">最大同字元正方形</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10908" data-lab="11" aria-labelledby="title-10908">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10908<span class="study-only"> · 二維字元陣列、中心向外擴張半徑 k</span></p>
+              <h1 class="problem-title study-only" id="title-10908" tabindex="-1">最大同字元正方形</h1>
+              <p class="english-name" lang="en">Largest Square</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10908" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一個 <code>M × N</code> 的字元網格，以及 <code>Q</code> 個查詢中心點 <code>(r, c)</code>（座標從 0 開始）。問以 <code>(r, c)</code> 為正中心、裡面所有字元都跟 <code>a[r][c]</code> 一樣的正方形，最大邊長是多少？</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10908_1.png" alt="UVa 10908 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10908_2.png" alt="UVa 10908 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/109/10908.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>1
+7 10 4
+abbbaaaaaa
+abbbaaaaaa
+abbbaaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaccaaaaaa
+aaccaaaaaa
+1 2
+2 4
+4 6
+5 2</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">7 10 4
+3
+1
+5
+1</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資數 <code>T</code>。每組先給 <code>M N Q</code>，接著 <code>M</code> 行每行 <code>N</code> 個字元，最後 <code>Q</code> 行查詢座標 <code>r c</code>。</dd></div>
+            <div><dt>輸出重點</dt><dd>每組<strong>先原樣輸出 <code>M N Q</code></strong>，再依序對每個查詢印出最大正方形邊長（必為奇數 1, 3, 5, ...）。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10908">
+            <h2 id="idea-10908">核心思路</h2>
+            <p>以 <code>(r, c)</code> 為中心的正方形，邊長一定是奇數：中心自己 <code>1×1</code> 永遠成立，往外擴一圈（半徑 <code>k = 1</code>）變 <code>3×3</code>，再擴一圈（<code>k = 2</code>）變 <code>5×5</code>。所以從 <code>ans = 1</code> 開始，讓半徑 <code>k = 1, 2, 3...</code> 逐層試探：沒出界且整個 <code>[r-k..r+k] × [c-k..c+k]</code> 都等於中心字元，就把 <code>ans += 2</code>，一失敗就 <code>break</code>。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>讀入 <code>T</code>；每組讀入 <code>M, N, Q</code> 和二維字元陣列 <code>char a[100][100]</code>，然後<strong>先印出 <code>M &lt;&lt; " " &lt;&lt; N &lt;&lt; " " &lt;&lt; Q &lt;&lt; endl;</code></strong>。</li><li>處理每個查詢 <code>(r, c)</code>，初始最大邊長設為 <code>int ans = 1;</code>（至少中心那一格自己合法）。</li><li>用 <code>for (int k = 1; ; k++)</code> 嘗試把正方形往外擴 <code>k</code> 格：先檢查四條邊是否超出網格（<code>r - k &lt; 0 || r + k &gt;= M || c - k &lt; 0 || c + k &gt;= N</code>），只要任一邊出界就 <code>break</code>。</li><li>設 <code>bool same = true</code>，用雙層迴圈檢查 <code>i = r - k .. r + k</code>、<code>j = c - k .. c + k</code> 內所有字元是否都等於中心 <code>a[r][c]</code>，有任何不同就設 <code>same = false</code>。</li><li>如果 <code>same</code> 為真，邊長左右上下各加 1 所以 <code>ans += 2</code> 繼續測下一層；否則 <code>break</code> 並輸出 <code>ans</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10908">
+            <div class="worked-head"><h2 id="example-10908"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>在範例 7×10 網格中查詢中心 (1, 2)（字元為 &#x27;b&#x27;）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10908"><thead><tr><th scope="col">半徑 k</th><th scope="col">檢查範圍 (row, col)</th><th scope="col">是否出界 / 全為 &#x27;b&#x27;</th><th scope="col">ans 更新</th></tr></thead><tbody><tr><td>初始</td><td>(1, 2) 自己</td><td>一定成立</td><td><code>ans = 1</code></td></tr><tr><td><code>k = 1</code></td><td>row 0..2, col 1..3（3×3）</td><td>沒出界，這 9 格全是 <code>'b'</code></td><td><code>ans = 3</code></td></tr><tr><td><code>k = 2</code></td><td>row -1..3, col 0..4</td><td><code>r - k = -1 &lt; 0</code> 出界！</td><td><code>break</code>，輸出 <strong>3</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>最容易忘記印第一行的 <code>M N Q</code></strong>！題目規定每組測資輸出答案前，要先印一次 <code>M N Q</code>。</li><li>邊界檢查是 <code>r + k &gt;= M</code> 和 <code>c + k &gt;= N</code>（0-indexed，合法範圍是 <code>0 ~ M-1</code> 與 <code>0 ~ N-1</code>），且一定要在存取 <code>a[i][j]</code> 之前先檢查。</li><li>往外擴張半徑 <code>k</code> 增加 1，正方形的邊長是增加 <strong>2</strong>（上下各多一排、左右各多一列），所以是 <code>ans += 2</code>。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 11 週講義，第 29 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 11 週講義，第 29 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10908">複製程式碼</button>
+                </div>
+                <pre><code id="code-10908">#include &lt;iostream&gt;
+using namespace std;
+
+int main(){
+    int T;
+    cin &gt;&gt; T;
+
+    while (T--){
+        int M, N, Q;
+        char a[100][100];
+
+        cin &gt;&gt; M &gt;&gt; N &gt;&gt; Q;
+
+        for (int i = 0; i &lt; M; i++){
+            for (int j = 0; j &lt; N; j++){
+                cin &gt;&gt; a[i][j];
+            }
+        }
+
+        cout &lt;&lt; M &lt;&lt; &quot; &quot; &lt;&lt; N &lt;&lt; &quot; &quot; &lt;&lt; Q &lt;&lt; endl;
+
+        while (Q--){
+            int r, c;
+            int ans = 1;
+
+            cin &gt;&gt; r &gt;&gt; c;
+
+            for (int k = 1; ; k++){
+                if (r - k &lt; 0 || r + k &gt;= M ||
+                    c - k &lt; 0 || c + k &gt;= N){
+                    break;
+                }
+
+                bool same = true;
+
+                for (int i = r - k; i &lt;= r + k; i++){
+                    for (int j = c - k; j &lt;= c + k; j++){
+                        if (a[i][j] != a[r][c]){
+                            same = false;
+                        }
+                    }
+                }
+
+                if (same){
+                    ans += 2;
+                }
+                else{
+                    break;
+                }
+            }
+
+            cout &lt;&lt; ans &lt;&lt; endl;
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 11 週講義，第 23 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/109/10908.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10038" data-question="uva-10038"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10038</small><span class="study-only">快樂的跳躍者</span></span></a><a class="next" href="#uva-10409" data-question="uva-10409"><span><small>下一題 · UVa 10409</small><span class="study-only">滾骰子模擬</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10409" data-lab="12" aria-labelledby="title-10409">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10409<span class="study-only"> · 狀態模擬、四面循環輪換</span></p>
+              <h1 class="problem-title study-only" id="title-10409" tabindex="-1">滾骰子模擬</h1>
+              <p class="english-name" lang="en">Die Game</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10409" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">一顆標準骰子（相對兩面和為 7）一開始「頂部 = 1、北方 = 2、西方 = 3」（因此底部 = 6、南方 = 5、東方 = 4）。接著會給 <code>n</code> 次朝 <code>north</code> / <code>south</code> / <code>west</code> / <code>east</code> 滾動的指令，問最後頂部是幾點。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">3 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10409_1.png" alt="UVa 10409 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10409_2.png" alt="UVa 10409 English problem statement page 2" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10409_3.png" alt="UVa 10409 English problem statement page 3" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/104/10409.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>1
+north
+3
+north
+east
+south
+0</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">5
+1</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>多筆測資，每筆第一行是指令次數 <code>n</code>，接著 <code>n</code> 行方向字串；讀到 <code>n == 0</code> 結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出滾完之後頂面 <code>top</code> 的點數。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10409">
+            <h2 id="idea-10409">核心思路</h2>
+            <p>把骰子的 6 個面直接用 6 個整數變數記住！每次往某方向滾 90 度時，只有「滾動軸上的 4 個面」會循環輪換，另外兩個側面不動。記口訣：<strong>往哪個方向滾，原本的 <code>top</code> 就會倒向那個方向，而原本在它「反方向」的那一面會翻上來變成新的 <code>top</code>！</strong></p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>外層 <code>while (cin &gt;&gt; n &amp;&amp; n != 0)</code> 讀到 0 為止；每組測資重新初始化 6 個面：<code>top = 1, bottom = 6, north = 2, south = 5, west = 3, east = 4</code>。</li><li>往 <code>"north"</code> 滾：東、西不變。原本 <code>top</code> 先存 <code>temp</code>，接著 <code>top ← south</code>、<code>south ← bottom</code>、<code>bottom ← north</code>、<code>north ← temp</code>。</li><li>往 <code>"south"</code> 滾：東、西不變。<code>top ← north</code>、<code>north ← bottom</code>、<code>bottom ← south</code>、<code>south ← temp</code>。</li><li>往 <code>"west"</code> 滾：南、北不變。<code>top ← east</code>、<code>east ← bottom</code>、<code>bottom ← west</code>、<code>west ← temp</code>。</li><li>往 <code>"east"</code> 滾：南、北不變。<code>top ← west</code>、<code>west ← bottom</code>、<code>bottom ← east</code>、<code>east ← temp</code>。全部指令跑完後輸出 <code>top</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10409">
+            <div class="worked-head"><h2 id="example-10409"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例第 2 組（n = 3：north → east → south）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10409"><thead><tr><th scope="col">步驟 / 指令</th><th scope="col">top</th><th scope="col">bottom</th><th scope="col">north</th><th scope="col">south</th><th scope="col">west</th><th scope="col">east</th></tr></thead><tbody><tr><td>初始狀態</td><td><strong>1</strong></td><td>6</td><td>2</td><td>5</td><td>3</td><td>4</td></tr><tr><td>1. <code>north</code>（南翻上頂）</td><td><strong>5</strong></td><td>2</td><td>1</td><td>6</td><td>3</td><td>4</td></tr><tr><td>2. <code>east</code>（西翻上頂）</td><td><strong>3</strong></td><td>4</td><td>1</td><td>6</td><td>2</td><td>5</td></tr><tr><td>3. <code>south</code>（北翻上頂）</td><td><strong>1</strong></td><td>6</td><td>4</td><td>3</td><td>2</td><td>5</td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>輪換順序千萬別寫反！</strong> 寫程式時用「接龍法」最不容易背錯：先 <code>temp = top;</code>，下一行誰接 <code>top</code>（反方向那一面），後面就一路往前接，最後把 <code>temp</code> 放進目標方向（例如往 north：<code>top=south → south=bottom → bottom=north → north=temp</code>）。</li><li>記得<strong>每筆測資都要把骰子重設回 1, 6, 2, 5, 3, 4</strong>，不能把變數宣告在 <code>while</code> 外面！</li><li>初始方位背熟：上 1、北 2、西 3，對面都是 <code>7 - 該面</code>（下 6、南 5、東 4）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 12 週講義，第 9 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 12 週講義，第 9 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10409">複製程式碼</button>
+                </div>
+                <pre><code id="code-10409">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main()
+{
+    int n;
+    string dir;
+
+    while (cin &gt;&gt; n &amp;&amp; n != 0)
+    {
+        int top = 1, bottom = 6;
+        int north = 2, south = 5;
+        int west = 3, east = 4;
+        int temp;
+
+        for (int i = 0; i &lt; n; i++)
+        {
+            cin &gt;&gt; dir;
+
+            if (dir == &quot;north&quot;)
+            {
+                temp = top;
+                top = south;
+                south = bottom;
+                bottom = north;
+                north = temp;
+            }
+            else if (dir == &quot;south&quot;)
+            {
+                temp = top;
+                top = north;
+                north = bottom;
+                bottom = south;
+                south = temp;
+            }
+            else if (dir == &quot;west&quot;)
+            {
+                temp = top;
+                top = east;
+                east = bottom;
+                bottom = west;
+                west = temp;
+            }
+            else if (dir == &quot;east&quot;)
+            {
+                temp = top;
+                top = west;
+                west = bottom;
+                bottom = east;
+                east = temp;
+            }
+        }
+
+        cout &lt;&lt; top &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 12 週講義，第 1 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/104/10409.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10908" data-question="uva-10908"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10908</small><span class="study-only">最大同字元正方形</span></span></a><a class="next" href="#uva-10812" data-question="uva-10812"><span><small>下一題 · UVa 10812</small><span class="study-only">猜兩隊比分（和差問題）</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10812" data-lab="12" aria-labelledby="title-10812">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10812<span class="study-only"> · 二元一次聯立方程式、奇偶與非負檢查</span></p>
+              <h1 class="problem-title study-only" id="title-10812" tabindex="-1">猜兩隊比分（和差問題）</h1>
+              <p class="english-name" lang="en">Beat the Spread!</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10812" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一場球賽兩隊分數的「總和 <code>s</code>」和「差的絕對值 <code>d</code>」，請還原兩隊的實際得分（大到小輸出）。如果算不出合法的非負整數比分，輸出 <code>impossible</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10812_1.png" alt="UVa 10812 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10812_2.png" alt="UVa 10812 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/108/10812.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>2
+40 20
+20 40</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">30 10
+impossible</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資筆數 <code>n</code>；接著 <code>n</code> 行，每行兩個非負整數 <code>s d</code>。</dd></div>
+            <div><dt>輸出重點</dt><dd>每組輸出 <code>a b</code>（較高分在前），無解時輸出小寫 <code>impossible</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10812">
+            <h2 id="idea-10812">核心思路</h2>
+            <p>這就是國中的和差公式！設高分為 <code>a</code>、低分為 <code>b</code>，由 <code>a + b = s</code> 與 <code>a - b = d</code> 解出 <code>a = (s + d) / 2</code>、<code>b = (s - d) / 2</code>。要讓 <code>a, b</code> 都是非負整數，唯一需要滿足的兩件事就是：<code>s &gt;= d</code>（不然 <code>b</code> 變負數）以及 <code>(s + d)</code> 是偶數（不然除以 2 有小數）。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>讀入測資數 <code>n</code>，跑 <code>for (int i = 0; i &lt; n; i++)</code> 逐筆讀入 <code>s</code> 和 <code>d</code>。</li><li>檢查無解條件 <code>if (s &lt; d || (s + d) % 2 != 0)</code>：只要總和小於差（會算出負分），或者 <code>s + d</code> 是奇數（除不盡 2），就輸出 <code>"impossible"</code>。</li><li>否則計算 <code>a = (s + d) / 2;</code> 與 <code>b = (s - d) / 2;</code>。</li><li>輸出 <code>a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</code>（因為 <code>d &gt;= 0</code>，<code>a</code> 一定大於等於 <code>b</code>）。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10812">
+            <div class="worked-head"><h2 id="example-10812"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>驗證範例兩組測資：40 20 與 20 40</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10812"><thead><tr><th scope="col">輸入 (s, d)</th><th scope="col">檢查 s &lt; d</th><th scope="col">檢查 (s + d) % 2 != 0</th><th scope="col">計算結果</th></tr></thead><tbody><tr><td><code>40 20</code></td><td>40 &lt; 20（否）</td><td>60 % 2 == 0（否）</td><td>a = 30, b = 10 → <strong>30 10</strong></td></tr><tr><td><code>20 40</code></td><td>20 &lt; 40（<strong>是</strong>）</td><td>—</td><td><strong>impossible</strong></td></tr><tr><td><code>10 3</code>（補充）</td><td>10 &lt; 3（否）</td><td>13 % 2 == 1（<strong>是</strong>）</td><td><strong>impossible</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>容易漏掉 <code>(s + d) % 2 != 0</code>！如果漏掉，輸入 <code>10 3</code> 會因整數除法誤算出 <code>6 3</code>（加起來根本是 9 不是 10）。</li><li><code>impossible</code> 全部都是小寫，別拼錯或大寫開頭。</li><li>輸出順序一定是<strong>大數在前、小數在後</strong>（<code>a</code> 在前、<code>b</code> 在後）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 12 週講義，第 17 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 12 週講義，第 17 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10812">複製程式碼</button>
+                </div>
+                <pre><code id="code-10812">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n, s, d, a, b;
+    cin &gt;&gt; n;
+
+    for (int i = 0; i &lt; n; i++)
+    {
+        cin &gt;&gt; s &gt;&gt; d;
+
+        if (s &lt; d || (s + d) % 2 != 0)
+        {
+            cout &lt;&lt; &quot;impossible&quot; &lt;&lt; endl;
+        }
+        else
+        {
+            a = (s + d) / 2;
+            b = (s - d) / 2;
+
+            cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 12 週講義，第 10 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/108/10812.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10409" data-question="uva-10409"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10409</small><span class="study-only">滾骰子模擬</span></span></a><a class="next" href="#uva-11461" data-question="uva-11461"><span><small>下一題 · UVa 11461</small><span class="study-only">區間完全平方數個數</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-11461" data-lab="12" aria-labelledby="title-11461">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 11461<span class="study-only"> · 枚舉平方根、0 0 結束條件</span></p>
+              <h1 class="problem-title study-only" id="title-11461" tabindex="-1">區間完全平方數個數</h1>
+              <p class="english-name" lang="en">Square Numbers</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-11461" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你兩個正整數 <code>a</code> 和 <code>b</code>（<code>0 &lt; a &lt;= b &lt;= 100000</code>），計算閉區間 <code>[a, b]</code> 裡面總共有幾個完全平方數（包含端點 <code>a</code> 和 <code>b</code>）。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_11461_1.png" alt="UVa 11461 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_11461_2.png" alt="UVa 11461 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/114/11461.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>1 4
+1 10
+0 0</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">2
+3</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行兩個整數 <code>a b</code>，讀到 <code>0 0</code> 代表輸入結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出 <code>[a, b]</code> 內的完全平方數個數（<code>0 0</code> 不輸出）。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-11461">
+            <h2 id="idea-11461">核心思路</h2>
+            <p>不要從 <code>a</code> 跑到 <code>b</code> 一個一個開根號（浮點數還可能有誤差），改反過來<strong>枚舉底數 <code>i = 1, 2, 3, ...</code></strong>，看 <code>i * i</code>！因為 <code>b &lt;= 100000</code>，<code>i</code> 最多只跑到 316 次，既快又完全沒有浮點誤差。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>用 <code>while (cin &gt;&gt; a &gt;&gt; b &amp;&amp; (a != 0 || b != 0))</code> 讀取測資，直到兩個數同時是 0 才結束。</li><li>把計數器設為 <code>int count = 0;</code>。</li><li>跑 <code>for (int i = 1; i * i &lt;= b; i++)</code>，只要 <code>i * i</code> 還沒超過上限 <code>b</code> 就繼續檢查。</li><li>如果 <code>i * i &gt;= a</code>，代表這個完全平方數落在 <code>[a, b]</code> 內，<code>count++</code>。</li><li>迴圈結束輸出 <code>count</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-11461">
+            <div class="worked-head"><h2 id="example-11461"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例兩組測資：[1, 4] 與 [1, 10]</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-11461"><thead><tr><th scope="col">區間 [a, b]</th><th scope="col">枚舉 i (條件 i*i &lt;= b)</th><th scope="col">符合 i*i &gt;= a 的平方數</th><th scope="col">count</th></tr></thead><tbody><tr><td><code>1 4</code></td><td>i = 1 (1), i = 2 (4)（i=3 時 9&gt;4 停）</td><td>1, 4</td><td><strong>2</strong></td></tr><tr><td><code>1 10</code></td><td>i = 1 (1), 2 (4), 3 (9)（i=4 時 16&gt;10 停）</td><td>1, 4, 9</td><td><strong>3</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>區間包含端點 <code>a</code> 與 <code>b</code>，所以條件都是含等號的 <code>i * i &lt;= b</code> 和 <code>i * i &gt;= a</code>。</li><li>結束判斷是 <code>(a != 0 || b != 0)</code>（兩個同時為 0 才停），千萬要加括號，且不要錯寫成 <code>&amp;&amp;</code>。</li><li><code>count</code> 必須宣告在 <code>while</code> 裡面，每組測資才會重新歸零。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 12 週講義，第 24 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 12 週講義，第 24 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-11461">複製程式碼</button>
+                </div>
+                <pre><code id="code-11461">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b;
+
+    while (cin &gt;&gt; a &gt;&gt; b &amp;&amp; (a != 0 || b != 0))
+    {
+        int count = 0;
+
+        for (int i = 1; i * i &lt;= b; i++)
+        {
+            if (i * i &gt;= a)
+            {
+                count++;
+            }
+        }
+
+        cout &lt;&lt; count &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 12 週講義，第 18 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/114/11461.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10812" data-question="uva-10812"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10812</small><span class="study-only">猜兩隊比分（和差問題）</span></span></a><a class="next" href="#uva-11063" data-question="uva-11063"><span><small>下一題 · UVa 11063</small><span class="study-only">B2 數列檢查</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-11063" data-lab="12" aria-labelledby="title-11063">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 11063<span class="study-only"> · 嚴格遞增檢查、布林標記陣列 used[sum]</span></p>
+              <h1 class="problem-title study-only" id="title-11063" tabindex="-1">B2 數列檢查</h1>
+              <p class="english-name" lang="en">B2-Sequence</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-11063" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">如果一個正整數數列滿足 <code>1 &lt;= b₁ &lt; b₂ &lt; ... &lt; bₙ</code>（嚴格遞增且都 ≥ 1），而且所有兩兩之和 <code>bᵢ + bⱼ</code>（<code>i &lt;= j</code>，包含自己加自己）都互不相同，就稱為 <code>B2-Sequence</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_11063_1.png" alt="UVa 11063 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_11063_2.png" alt="UVa 11063 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/110/11063.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>4
+1 2 4 8
+4
+3 7 10 14</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">Case #1: It is a B2-Sequence.
+
+Case #2: It is not a B2-Sequence.
+</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>多筆測資讀到 EOF；每筆第一行是長度 <code>n</code>（<code>2 &lt;= n &lt;= 100</code>），第二行是 <code>n</code> 個整數（各 ≤ 10000）。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出 <code>Case #k: It is a B2-Sequence.</code> 或 <code>Case #k: It is not a B2-Sequence.</code>，<strong>每一組輸出後都要加一個空白行</strong>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-11063">
+            <h2 id="idea-11063">核心思路</h2>
+            <p>分成兩關驗證！第一關在讀輸入時順便檢查「是不是每個數都 <code>&gt;= 1</code> 且嚴格遞增 <code>a[i] &gt; a[i-1]</code>」。過了第一關後，因為每個數最大 10000，兩數之和最大就是 <code>20000</code>，直接開一個 <code>bool used[20001]</code> 陣列，雙層迴圈枚舉所有 <code>i &lt;= j</code> 的和 <code>sum = a[i] + a[j]</code>，只要某個 <code>sum</code> 已經標記過 <code>true</code>，就代表重複，不是 B2 數列！</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>宣告 <code>Case = 1</code>；每組測資在 <code>while (cin &gt;&gt; n)</code> 裡初始化 <code>a[100]</code>、<code>bool used[20001] = {false}</code>、<code>bool isB2 = true</code>。</li><li>讀入 <code>a[i]</code> 時同步檢查兩個基本條件：如果 <code>a[i] &lt; 1</code>，或 <code>i &gt; 0 &amp;&amp; a[i] &lt;= a[i - 1]</code>，就把 <code>isB2 = false</code>（注意還是要把整組資料讀完，不能提早 <code>break</code>！）。</li><li>只有 <code>if (isB2)</code> 才進入第二關：外層 <code>i = 0..n-1</code>、內層 <strong><code>j = i..n-1</code></strong>（注意 <code>j</code> 從 <code>i</code> 開始，包含 <code>a[i] + a[i]</code>）。</li><li>算出 <code>sum = a[i] + a[j]</code>：若 <code>used[sum] == true</code> 就把 <code>isB2 = false</code>；接著設 <code>used[sum] = true</code>。</li><li>依 <code>isB2</code> 輸出對應字串，<strong>接著印一個 <code>cout &lt;&lt; endl;</code></strong>，最後 <code>Case++</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-11063">
+            <div class="worked-head"><h2 id="example-11063"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>比較範例第 1 組（1 2 4 8 是 B2 數列）與第 2 組（3 7 10 14 不是）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-11063"><thead><tr><th scope="col">(i, j)</th><th scope="col">a[i] + a[j]</th><th scope="col">sum</th><th scope="col">used[sum] 狀態</th></tr></thead><tbody><tr><td>(0, 0), (0, 1), (0, 2), (0, 3)</td><td>1+1, 1+2, 1+4, 1+8</td><td>2, 3, 5, 9</td><td>全設為 true</td></tr><tr><td>(1, 1)</td><td>2 + 2</td><td>4</td><td>設為 true</td></tr><tr><td>(1, 2)</td><td>2 + 4</td><td>6</td><td>設為 true</td></tr><tr><td>(1, 3)</td><td>2 + 8</td><td>10</td><td>設為 true</td></tr><tr><td>(2, 2)</td><td>4 + 4</td><td>8</td><td>設為 true</td></tr><tr><td>（若是 <code>1 2 4 8</code> 全部兩兩和）</td><td>2,3,5,9,4,6,10,8,12,16</td><td>全不重複！</td><td><strong>It is a B2-Sequence.</strong></td></tr><tr><td>反例 <code>3 7 10 14</code></td><td>3+14=<strong>17</strong> 且 7+10=<strong>17</strong></td><td>17 重複！</td><td><strong>It is not a B2-Sequence.</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>必考三大陷阱全在這裡：</strong>① 測資可能出現 <code>0</code> 或負數（所以必驗 <code>a[i] &lt; 1</code>）；② 測資可能沒有嚴格遞增（必驗 <code>a[i] &lt;= a[i - 1]</code>）；③ <code>j</code> 必須從 <code>i</code> 開始（允許自己加自己，不能寫 <code>j = i + 1</code>）。</li><li>讀輸入發現不合規定時<strong>千萬不要 <code>break</code></strong>，否則剩下的數字會被下一組測資吃掉，全部錯位！</li><li>這題題目要求「每一組測資後面都要有一個空白行」（包含最後一組），所以老師直接寫 <code>cout &lt;&lt; endl;</code>。句尾還有英文句號 <code>.</code>！</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 12 週講義，第 31 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 12 週講義，第 31 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-11063">複製程式碼</button>
+                </div>
+                <pre><code id="code-11063">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n, Case = 1;
+
+    while (cin &gt;&gt; n)
+    {
+        int a[100];
+        bool used[20001] = {false};
+        bool isB2 = true;
+
+        for (int i = 0; i &lt; n; i++)
+        {
+            cin &gt;&gt; a[i];
+
+            if (a[i] &lt; 1)
+                isB2 = false;
+
+            if (i &gt; 0 &amp;&amp; a[i] &lt;= a[i - 1])
+                isB2 = false;
+        }
+
+        if (isB2)
+        {
+            for (int i = 0; i &lt; n; i++)
+            {
+                for (int j = i; j &lt; n; j++)
+                {
+                    int sum = a[i] + a[j];
+
+                    if (used[sum] == true)
+                        isB2 = false;
+
+                    used[sum] = true;
+                }
+            }
+        }
+
+        if (isB2)
+            cout &lt;&lt; &quot;Case #&quot; &lt;&lt; Case &lt;&lt; &quot;: It is a B2-Sequence.&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;Case #&quot; &lt;&lt; Case &lt;&lt; &quot;: It is not a B2-Sequence.&quot; &lt;&lt; endl;
+
+        cout &lt;&lt; endl;
+        Case++;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 12 週講義，第 25 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/110/11063.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-11461" data-question="uva-11461"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 11461</small><span class="study-only">區間完全平方數個數</span></span></a><a class="next" href="#uva-11417" data-question="uva-11417"><span><small>下一題 · UVa 11417</small><span class="study-only">雙層迴圈 GCD 總和</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-11417" data-lab="13" aria-labelledby="title-11417">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 11417<span class="study-only"> · 輾轉相除法（歐幾里得演算法）、雙層迴圈</span></p>
+              <h1 class="problem-title study-only" id="title-11417" tabindex="-1">雙層迴圈 GCD 總和</h1>
+              <p class="english-name" lang="en">GCD</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-11417" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一個正整數 <code>N</code>（<code>1 &lt; N &lt; 501</code>），計算題目給定的雙層迴圈中，所有滿足 <code>1 &lt;= i &lt; j &lt;= N</code> 的數對 <code>(i, j)</code> 之最大公因數 <code>GCD(i, j)</code> 的總和。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_11417_1.png" alt="UVa 11417 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_11417_2.png" alt="UVa 11417 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/114/11417.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>10
+100
+500
+0</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">67
+13015
+442011</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行一個整數 <code>N</code>，讀到 <code>0</code> 代表輸入結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出一個整數 <code>sum</code>，代表所有 <code>GCD(i, j)</code> 的總和。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-11417">
+            <h2 id="idea-11417">核心思路</h2>
+            <p>題目其實已經把外層和內層迴圈直接印在題面上了！你唯一要實作的核心就是「輾轉相除法函式 <code>GCD(a, b)</code>」：只要 <code>b != 0</code>，就一直做 <code>(a, b) ← (b, a % b)</code>，當 <code>b == 0</code> 時，<code>a</code> 就是最大公因數。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>寫函式 <code>int GCD(int a, int b)</code>：當 <code>b != 0</code> 時，先記下餘數 <code>r = a % b</code>，再把 <code>a = b</code>、<code>b = r</code>；迴圈結束回傳 <code>a</code>。</li><li>主程式用 <code>while (cin &gt;&gt; n &amp;&amp; n != 0)</code> 讀取每筆 <code>n</code>。</li><li>初始化 <code>int sum = 0;</code>。</li><li>照題意寫雙層迴圈：<code>for (int i = 1; i &lt; n; i++)</code> 和 <code>for (int j = i + 1; j &lt;= n; j++)</code>，每次做 <code>sum += GCD(i, j);</code>。</li><li>輸出 <code>sum</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-11417">
+            <div class="worked-head"><h2 id="example-11417"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>手算 N = 4 與追蹤一次 GCD(12, 18)</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-11417"><thead><tr><th scope="col">例子</th><th scope="col">執行過程</th><th scope="col">結果</th></tr></thead><tbody><tr><td><code>GCD(12, 18)</code></td><td>(12,18) → (18,12) → (12,6) → (6,0)</td><td>回傳 <code>a = 6</code>（即使 a&lt;b 第一輪也會自動交換）</td></tr><tr><td><code>N = 4</code> 所有 (i, j)</td><td>GCD(1,2)=1, (1,3)=1, (1,4)=1, (2,3)=1, (2,4)=2, (3,4)=1</td><td>sum = 1+1+1+1+2+1 = <strong>7</strong></td></tr><tr><td><code>N = 10</code></td><td>共 45 組數對累加</td><td><strong>67</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>內外層邊界看清楚：<code>i</code> 是從 <code>1</code> 到 <code>n - 1</code>（<code>i &lt; n</code>），<code>j</code> 是從 <code>i + 1</code> 到 <code>n</code>（<code>j &lt;= n</code>）。</li><li>輾轉相除法最後回傳的是 <strong><code>a</code></strong>，不是 <code>b</code>（迴圈停下來時 <code>b</code> 已經變 0 了）。</li><li>輸入的 <code>0</code> 是結束記號，不要印出任何結果。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 13 週講義，第 7 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 13 週講義，第 7 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-11417">複製程式碼</button>
+                </div>
+                <pre><code id="code-11417">#include &lt;iostream&gt;
+using namespace std;
+
+int GCD(int a, int b)
+{
+    while (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+
+    return a;
+}
+
+int main()
+{
+    int n;
+
+    while (cin &gt;&gt; n &amp;&amp; n != 0)
+    {
+        int sum = 0;
+
+        for (int i = 1; i &lt; n; i++)
+        {
+            for (int j = i + 1; j &lt;= n; j++)
+            {
+                sum += GCD(i, j);
+            }
+        }
+
+        cout &lt;&lt; sum &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 13 週講義，第 1 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/114/11417.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-11063" data-question="uva-11063"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 11063</small><span class="study-only">B2 數列檢查</span></span></a><a class="next" href="#uva-10235" data-question="uva-10235"><span><small>下一題 · UVa 10235</small><span class="study-only">質數與反轉質數（Emirp）</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10235" data-lab="13" aria-labelledby="title-10235">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10235<span class="study-only"> · 試除法判質數、數字反轉、迴文排除</span></p>
+              <h1 class="problem-title study-only" id="title-10235" tabindex="-1">質數與反轉質數（Emirp）</h1>
+              <p class="english-name" lang="en">Simply Emirp</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10235" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一個正整數 <code>N</code>，依三種情況輸出：不是質數印 <code>N is not prime.</code>；是質數、且把它十進位數字反轉後得到<strong>另一個不同</strong>的質數，印 <code>N is emirp.</code>；否則印 <code>N is prime.</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10235_1.png" alt="UVa 10235 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10235_2.png" alt="UVa 10235 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/102/10235.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>17
+18
+19
+179
+199</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">17 is emirp.
+18 is not prime.
+19 is prime.
+179 is emirp.
+199 is emirp.</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行一個整數 <code>N</code>（<code>1 &lt; N &lt; 1000000</code>），讀到 EOF 結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>三選一輸出（注意小寫與句尾句號）：<code>N is not prime.</code> / <code>N is prime.</code> / <code>N is emirp.</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10235">
+            <h2 id="idea-10235">核心思路</h2>
+            <p>把工作拆成兩個超乾淨的小函式：<code>isPrime(n)</code>（從 2 檢查到 √n）和 <code>reverseNumber(n)</code>（反覆 <code>% 10</code> 接在 <code>rev * 10</code> 後面）。主程式照順序判斷：先看 <code>!isPrime(n)</code>，再看 <code>n != rev &amp;&amp; isPrime(rev)</code>（關鍵就在 <code>n != rev</code>，擋掉迴文質數！），剩下就是單純的 <code>prime</code>。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>寫 <code>bool isPrime(int n)</code>：小於 2 直接回傳 <code>false</code>；用 <code>for (int i = 2; i * i &lt;= n; i++)</code>，只要 <code>n % i == 0</code> 就回傳 <code>false</code>，都沒整除就回傳 <code>true</code>。</li><li>寫 <code>int reverseNumber(int n)</code>：設 <code>rev = 0</code>，只要 <code>n &gt; 0</code> 就執行 <code>rev = rev * 10 + n % 10;</code> 和 <code>n = n / 10;</code>，最後回傳 <code>rev</code>。</li><li>主程式讀到 <code>n</code> 後，先算出反轉值 <code>int rev = reverseNumber(n);</code>。</li><li>三段式 <code>if / else if / else</code> 判斷：① <code>!isPrime(n)</code> → <code>is not prime.</code>；② <code>n != rev &amp;&amp; isPrime(rev)</code> → <code>is emirp.</code>；③ 其餘 → <code>is prime.</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10235">
+            <div class="worked-head"><h2 id="example-10235"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>比較三種代表案例：17、18、199 與迴文質數 131</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10235"><thead><tr><th scope="col">輸入 n</th><th scope="col">rev</th><th scope="col">isPrime(n)</th><th scope="col">n != rev &amp;&amp; isPrime(rev)</th><th scope="col">輸出</th></tr></thead><tbody><tr><td><code>17</code></td><td>71</td><td>true</td><td>true（17 ≠ 71 且 71 是質數）</td><td><code>17 is emirp.</code></td></tr><tr><td><code>18</code></td><td>81</td><td>false</td><td>（第一層已攔截）</td><td><code>18 is not prime.</code></td></tr><tr><td><code>19</code></td><td>91 (7×13)</td><td>true</td><td>false（91 不是質數）</td><td><code>19 is prime.</code></td></tr><tr><td><code>131</code>（陷阱）</td><td>131</td><td>true</td><td>false（<strong>131 == 131</strong>）</td><td><code>131 is prime.</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>最大陷阱：迴文質數（如 2, 3, 5, 7, 11, 101, 131）不是 emirp！</strong> 題目要求反轉後必須是「另一個不同的質數」，所以條件一定要寫 <code>n != rev &amp;&amp; isPrime(rev)</code>。</li><li><code>isPrime</code> 的迴圈條件記得寫 <code>i * i &lt;= n</code>（有等號！如果寫 <code>&lt;</code>，完全平方數如 4、9、25 會被誤判為質數！）。</li><li>三個輸出句子結尾都有英文句號 <code>.</code>，不要漏打。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 13 週講義，第 14 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 13 週講義，第 14 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10235">複製程式碼</button>
+                </div>
+                <pre><code id="code-10235">#include &lt;iostream&gt;
+using namespace std;
+
+bool isPrime(int n)
+{
+    if (n &lt; 2)
+        return false;
+
+    for (int i = 2; i * i &lt;= n; i++)
+    {
+        if (n % i == 0)
+            return false;
+    }
+
+    return true;
+}
+
+int reverseNumber(int n)
+{
+    int rev = 0;
+
+    while (n &gt; 0)
+    {
+        rev = rev * 10 + n % 10;
+        n = n / 10;
+    }
+
+    return rev;
+}
+
+int main()
+{
+    int n;
+
+    while (cin &gt;&gt; n)
+    {
+        int rev = reverseNumber(n);
+
+        if (!isPrime(n))
+            cout &lt;&lt; n &lt;&lt; &quot; is not prime.&quot; &lt;&lt; endl;
+
+        else if (n != rev &amp;&amp; isPrime(rev))
+            cout &lt;&lt; n &lt;&lt; &quot; is emirp.&quot; &lt;&lt; endl;
+
+        else
+            cout &lt;&lt; n &lt;&lt; &quot; is prime.&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 13 週講義，第 8 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/102/10235.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-11417" data-question="uva-11417"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 11417</small><span class="study-only">雙層迴圈 GCD 總和</span></span></a><a class="next" href="#uva-948" data-question="uva-948"><span><small>下一題 · UVa 948</small><span class="study-only">費氏進位表示法</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-948" data-lab="13" aria-labelledby="title-948">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 948<span class="study-only"> · 費氏數列建表、貪心演算法（由大到小減）</span></p>
+              <h1 class="problem-title study-only" id="title-948" tabindex="-1">費氏進位表示法</h1>
+              <p class="english-name" lang="en">Fibonaccimal Base</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-948" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">任何正整數都可以唯一表示成「不相鄰」的費氏數列（<code>1, 2, 3, 5, 8, 13, 21, ...</code>）之和。給你十進位正整數 <code>n</code>（<code>&lt; 100,000,000</code>），請輸出它的費氏進位表示，格式為 <code>n = ... (fib)</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">3 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_948_1.png" alt="UVa 948 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_948_2.png" alt="UVa 948 English problem statement page 2" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_948_3.png" alt="UVa 948 English problem statement page 3" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/9/948.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>10
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">1 = 1 (fib)
+2 = 10 (fib)
+3 = 100 (fib)
+4 = 101 (fib)
+5 = 1000 (fib)
+6 = 1001 (fib)
+7 = 1010 (fib)
+8 = 10000 (fib)
+9 = 10001 (fib)
+10 = 10010 (fib)</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資筆數 <code>T</code>；接下來 <code>T</code> 行，每行一個正整數 <code>n</code>（小於 100,000,000）。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出 <code>n = 費氏進位01字串 (fib)</code>，不可有前導 0。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-948">
+            <h2 id="idea-948">核心思路</h2>
+            <p>跟十進位轉二進位完全同一個貪心精神！先預建 40 項費氏數列 <code>1, 2, 3, 5, 8, ...</code>（第 39 項超過 1.6 億，一定大於題目上限 1 億）。對每個 <code>n</code>，從尾巴往回找到「第一個 <code>&lt;= n</code> 的費氏數」作為最高位，接著一路往 index 0 走：夠減就印 <code>1</code> 並減掉它，不夠減就印 <code>0</code>——而且貪心由大到小減，數學上<strong>自然不會選到兩個相鄰的費氏數</strong>！</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>建表 <code>int fib[40];</code>，設 <code>fib[0] = 1;</code>、<code>fib[1] = 2;</code>（注意沒有兩個 1！），再用 <code>fib[i] = fib[i - 1] + fib[i - 2]</code> 算到 <code>i = 39</code>。</li><li>讀入 <code>n</code> 後，立刻先印出前半段 <code>cout &lt;&lt; n &lt;&lt; " = ";</code>（趁 <code>n</code> 還沒被減掉之前先印！）。</li><li>從 <code>int i = 39</code> 往下找起點：<code>while (fib[i] &gt; n) i--;</code>，跳過所有比 <code>n</code> 大的位數（這樣就不會印出前導 0）。</li><li>接著 <code>for (; i &gt;= 0; i--)</code>：如果 <code>n &gt;= fib[i]</code>，就印 <code>1</code> 並執行 <code>n -= fib[i]</code>；否則印 <code>0</code>。</li><li>最後補上結尾 <code>cout &lt;&lt; " (fib)" &lt;&lt; endl;</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-948">
+            <div class="worked-head"><h2 id="example-948"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>把 n = 17 轉成費氏進位（費氏表：1, 2, 3, 5, 8, 13, 21, ...）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-948"><thead><tr><th scope="col">步驟 / 位數 fib[i]</th><th scope="col">目前剩餘 n</th><th scope="col">判斷 n &gt;= fib[i]</th><th scope="col">印出與動作</th></tr></thead><tbody><tr><td>跳過前導 0</td><td>17</td><td>21 &gt; 17 跳過，停在 <code>fib[5] = 13</code></td><td>起始 <code>i = 5</code></td></tr><tr><td><code>fib[5] = 13</code></td><td>17</td><td>17 ≥ 13（夠減）</td><td>印 <strong>1</strong>，n = 17 − 13 = 4</td></tr><tr><td><code>fib[4] = 8</code></td><td>4</td><td>4 &lt; 8</td><td>印 <strong>0</strong></td></tr><tr><td><code>fib[3] = 5</code></td><td>4</td><td>4 &lt; 5</td><td>印 <strong>0</strong></td></tr><tr><td><code>fib[2] = 3</code></td><td>4</td><td>4 ≥ 3（夠減）</td><td>印 <strong>1</strong>，n = 4 − 3 = 1</td></tr><tr><td><code>fib[1] = 2</code></td><td>1</td><td>1 &lt; 2</td><td>印 <strong>0</strong></td></tr><tr><td><code>fib[0] = 1</code></td><td>1</td><td>1 ≥ 1（夠減）</td><td>印 <strong>1</strong>，n = 0 → <code>17 = 100101 (fib)</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>費氏基底是 <code>1, 2, 3, 5, 8...</code></strong>（<code>fib[0] = 1, fib[1] = 2</code>），<strong>不是</strong> <code>1, 1, 2, 3, 5...</code>！如果多塞了兩個 1，全部位數都會錯掉。</li><li>一定要在迴圈修改 <code>n</code> 之前先印出 <code>n &lt;&lt; " = "</code>，否則印完之後 <code>n</code> 已經變 0 了。</li><li>輸出空格要完全吻合：等號前後各有一個空白（<code>" = "</code>），<code>(fib)</code> 前面也有一個空白（<code>" (fib)"</code>）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 13 週講義，第 22 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 13 週講義，第 22 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-948">複製程式碼</button>
+                </div>
+                <pre><code id="code-948">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int fib[40];
+
+    fib[0] = 1;
+    fib[1] = 2;
+
+    for (int i = 2; i &lt; 40; i++)
+    {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+
+    int T, n;
+    cin &gt;&gt; T;
+
+    while (T--)
+    {
+        cin &gt;&gt; n;
+
+        cout &lt;&lt; n &lt;&lt; &quot; = &quot;;
+
+        int i = 39;
+
+        while (fib[i] &gt; n)
+        {
+            i--;
+        }
+
+        for (; i &gt;= 0; i--)
+        {
+            if (n &gt;= fib[i])
+            {
+                cout &lt;&lt; 1;
+                n -= fib[i];
+            }
+            else
+            {
+                cout &lt;&lt; 0;
+            }
+        }
+
+        cout &lt;&lt; &quot; (fib)&quot; &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 13 週講義，第 15 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/9/948.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10235" data-question="uva-10235"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10235</small><span class="study-only">質數與反轉質數（Emirp）</span></span></a><a class="next" href="#uva-10019" data-question="uva-10019"><span><small>下一題 · UVa 10019</small><span class="study-only">趣味加密法（十進位／十六進位轉二進位數 1）</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10019" data-lab="13" aria-labelledby="title-10019">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10019<span class="study-only"> · 進位轉換、二進位 1 的個數、十六進位拆位技巧</span></p>
+              <h1 class="problem-title study-only" id="title-10019" tabindex="-1">趣味加密法（十進位／十六進位轉二進位數 1）</h1>
+              <p class="english-name" lang="en">Funny Encryption Method</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10019" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一個正整數 <code>n</code>。求兩個數字 <code>b1</code> 和 <code>b2</code>：<code>b1</code> 是把 <code>n</code> 當成<strong>十進位</strong>轉成二進位後 <code>1</code> 的個數；<code>b2</code> 是把 <code>n</code> 的數字外觀直接當成<strong>十六進位</strong>轉成二進位後 <code>1</code> 的個數。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10019_1.png" alt="UVa 10019 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10019_2.png" alt="UVa 10019 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/100/10019.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>3
+265
+111
+1234</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">3 5
+6 3
+5 5</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資筆數 <code>T</code>；接著 <code>T</code> 行，每行一個正整數 <code>n</code>（<code>0 &lt; n &lt;= 9999</code>）。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出 <code>b1 b2</code>。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10019">
+            <h2 id="idea-10019">核心思路</h2>
+            <p><code>b1</code> 直接對 <code>n</code> 反覆除以 2 數餘數 1 就好。神奇的是 <code>b2</code>：<strong>根本不用先把十六進位乘 16 轉成十進位！</strong>因為每 1 位十六進位數字剛好對應 4 個完全獨立的二進位位元（例如 <code>265₁₆</code> 就是 <code>0010</code>、<code>0110</code>、<code>0101</code> 接起來），所以直接用 <code>% 10</code> 把 <code>n</code> 的每一位拆出來，分別算 <code>countOne(digit)</code> 再全部加起來，就是 <code>b2</code>！</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>寫函式 <code>int countOne(int n)</code>：只要 <code>n &gt; 0</code>，如果 <code>n % 2 == 1</code> 就 <code>count++</code>，然後 <code>n /= 2</code>，最後回傳 <code>count</code>。</li><li>主程式每組讀入 <code>n</code>，先呼叫 <code>int b1 = countOne(n);</code> 算出十進位視角下二進位 <code>1</code> 的個數。</li><li>初始化 <code>int b2 = 0;</code>，用 <code>while (n &gt; 0)</code> 逐位拆解 <code>n</code>：取出最右邊一位 <code>digit = n % 10</code>，把 <code>countOne(digit)</code> 累加到 <code>b2</code>，再 <code>n /= 10</code>。</li><li>輸出 <code>b1 &lt;&lt; " " &lt;&lt; b2 &lt;&lt; endl;</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10019">
+            <div class="worked-head"><h2 id="example-10019"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤 n = 265 的 b1 與 b2（對照老師的拆位法）</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10019"><thead><tr><th scope="col">變數</th><th scope="col">拆解過程</th><th scope="col">二進位表示</th><th scope="col">1 的個數</th></tr></thead><tbody><tr><td><code>b1 = countOne(265)</code></td><td>265 = 256 + 8 + 1</td><td><code>100001001₂</code></td><td><strong>3</strong></td></tr><tr><td><code>b2</code>（digit = 5）</td><td><code>countOne(5)</code></td><td><code>0101₂</code></td><td>2</td></tr><tr><td><code>b2</code>（digit = 6）</td><td><code>countOne(6)</code></td><td><code>0110₂</code></td><td>2</td></tr><tr><td><code>b2</code>（digit = 2）</td><td><code>countOne(2)</code></td><td><code>0010₂</code></td><td>1</td></tr><tr><td><code>b2</code> 總和</td><td>2 + 2 + 1（等於 <code>265₁₆ = 0010 0110 0101₂</code>）</td><td>共 5 個 1</td><td><strong>5</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li>順序不能搞反：一定要<strong>先算 <code>b1 = countOne(n)</code></strong>，再去跑 <code>while (n &gt; 0)</code> 拆位算 <code>b2</code>，因為後面會把 <code>n</code> 除到變成 0！</li><li>記得理解為什麼拆 <code>% 10</code> 能算十六進位：因為 16 = 2⁴，每位十六進位數字固定佔 4 個 bit、彼此完全不進位干擾。</li><li><code>b2</code> 記得在每組測資歸零。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 13 週講義，第 29 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 13 週講義，第 29 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10019">複製程式碼</button>
+                </div>
+                <pre><code id="code-10019">#include &lt;iostream&gt;
+using namespace std;
+
+int countOne(int n)
+{
+    int count = 0;
+
+    while (n &gt; 0)
+    {
+        if (n % 2 == 1)
+        {
+            count++;
+        }
+
+        n /= 2;
+    }
+
+    return count;
+}
+
+int main()
+{
+    int T, n;
+    cin &gt;&gt; T;
+
+    while (T--)
+    {
+        cin &gt;&gt; n;
+
+        int b1 = countOne(n);
+        int b2 = 0;
+
+        while (n &gt; 0)
+        {
+            int digit = n % 10;
+            b2 += countOne(digit);
+            n /= 10;
+        }
+
+        cout &lt;&lt; b1 &lt;&lt; &quot; &quot; &lt;&lt; b2 &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 13 週講義，第 23 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/100/10019.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-948" data-question="uva-948"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 948</small><span class="study-only">費氏進位表示法</span></span></a><a class="next" href="#uva-10170" data-question="uva-10170"><span><small>下一題 · UVa 10170</small><span class="study-only">無限房間的旅館</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10170" data-lab="14" aria-labelledby="title-10170">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10170<span class="study-only"> · long long 溢位防護、累加模擬</span></p>
+              <h1 class="problem-title study-only" id="title-10170" tabindex="-1">無限房間的旅館</h1>
+              <p class="english-name" lang="en">The Hotel with Infinite Rooms</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10170" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">一間旅館第一團來了 <code>S</code> 個人、住 <code>S</code> 天；退房隔天立刻來下一團，人數變成 <code>S + 1</code> 個人、住 <code>S + 1</code> 天，依此類推。給你 <code>S</code> 和日期 <code>D</code>（從第 1 天算起），問第 <code>D</code> 天住在旅館裡的旅行團有幾人。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10170_1.png" alt="UVa 10170 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10170_2.png" alt="UVa 10170 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/101/10170.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>1 6
+3 10
+3 14</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">3
+5
+6</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>每行兩個整數 <code>S D</code>（<code>1 &lt;= S &lt;= 10000</code>，<code>1 &lt;= D &lt; 10¹⁵</code>），讀到 EOF 結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆輸出第 <code>D</code> 天入住的旅行團人數。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10170">
+            <h2 id="idea-10170">核心思路</h2>
+            <p>第 1 團佔第 <code>1 ~ S</code> 天，第 2 團佔接著的 <code>S + 1</code> 天……用 <code>sum</code> 累計目前涵蓋到第幾天，只要 <code>sum &lt; D</code> 就把當前這團的天數 <code>S</code> 加進 <code>sum</code>，並把人數 <code>S++</code> 準備看下一團。因為當 <code>sum &gt;= D</code> 跳出迴圈前，最後一行多執行了一次 <code>S++</code>，所以真正住著第 <code>D</code> 天的那團人數是 <strong><code>S - 1</code></strong>！</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li><strong>務必宣告 <code>long long S, D;</code></strong>（因為 <code>D</code> 高達 10¹⁵，遠超過 <code>int</code> 上限 2×10⁹）。</li><li>每組測資設累計天數 <code>long long sum = 0;</code>。</li><li>只要 <code>while (sum &lt; D)</code>，就把這團停留的天數加上去 <code>sum += S;</code>，再讓下一團人數加一 <code>S++;</code>。</li><li>當 <code>sum &gt;= D</code> 離開迴圈時，<code>S</code> 已經被加到下一團了，因此輸出 <code>S - 1</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10170">
+            <div class="worked-head"><h2 id="example-10170"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例第 2 組：S = 3, D = 10</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10170"><thead><tr><th scope="col">迴圈輪次</th><th scope="col">進入前 sum &lt; 10？</th><th scope="col">執行 sum += S</th><th scope="col">執行 S++</th><th scope="col">這團佔的天數</th></tr></thead><tbody><tr><td>第 1 輪</td><td>0 &lt; 10（進）</td><td>sum = 0 + 3 = 3</td><td>S 變 4</td><td>3 人團：第 1～3 天</td></tr><tr><td>第 2 輪</td><td>3 &lt; 10（進）</td><td>sum = 3 + 4 = 7</td><td>S 變 5</td><td>4 人團：第 4～7 天</td></tr><tr><td>第 3 輪</td><td>7 &lt; 10（進）</td><td>sum = 7 + 5 = 12</td><td>S 變 6</td><td>5 人團：第 8～12 天（含第 10 天！）</td></tr><tr><td>結束</td><td>12 &lt; 10（停）</td><td>—</td><td>輸出 <code>S - 1</code></td><td>6 − 1 = <strong>5</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong><code>S</code>、<code>D</code>、<code>sum</code> 全部都要用 <code>long long</code></strong>！<code>D &lt; 10¹⁵</code> 用 <code>int</code> 會直接溢位變成負數或無窮迴圈。</li><li><strong>別忘了印 <code>S - 1</code></strong>：迴圈內在 <code>sum += S</code> 之後馬上做了 <code>S++</code>，所以跳出迴圈時 <code>S</code> 比答案多 1。</li><li>迴圈條件是嚴格小於 <code>sum &lt; D</code>（如果 <code>sum == D</code> 代表剛好是這團最後一天，已經找到，不要再多加下一團！）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 14 週講義，第 7 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 14 週講義，第 7 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10170">複製程式碼</button>
+                </div>
+                <pre><code id="code-10170">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    long long S, D;
+
+    while (cin &gt;&gt; S &gt;&gt; D) {
+        long long sum = 0;
+
+        while (sum &lt; D) {
+            sum += S;
+            S++;
+        }
+
+        cout &lt;&lt; S - 1 &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 14 週講義，第 1 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/101/10170.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10019" data-question="uva-10019"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10019</small><span class="study-only">趣味加密法（十進位／十六進位轉二進位數 1）</span></span></a><a class="next" href="#uva-10642" data-question="uva-10642"><span><small>下一題 · UVa 10642</small><span class="study-only">斜線網格步數</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10642" data-lab="14" aria-labelledby="title-10642">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10642<span class="study-only"> · 等差級數公式、座標轉編號、long long</span></p>
+              <h1 class="problem-title study-only" id="title-10642" tabindex="-1">斜線網格步數</h1>
+              <p class="english-name" lang="en">Can You Solve It?</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10642" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">點會沿著斜線一層一層走：<code>(0,0) → (0,1) → (1,0) → (0,2) → (1,1) → (2,0) → (0,3) ...</code>。給你起點 <code>(x1, y1)</code> 和終點 <code>(x2, y2)</code>（終點一定在起點之後），問沿箭頭走需要幾步。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">3 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10642_1.png" alt="UVa 10642 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10642_2.png" alt="UVa 10642 English problem statement page 2" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10642_3.png" alt="UVa 10642 English problem statement page 3" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/106/10642.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>3
+0 0 0 1
+0 0 1 0
+0 0 0 2</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">Case 1: 1
+Case 2: 2
+Case 3: 3</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是測資數 <code>T</code>；接著 <code>T</code> 行，每行四個整數 <code>x1 y1 x2 y2</code>（<code>0 &lt;= x, y &lt;= 100000</code>）。</dd></div>
+            <div><dt>輸出重點</dt><dd>每組輸出 <code>Case i: 步數</code>（<code>i</code> 從 1 開始）。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10642">
+            <h2 id="idea-10642">核心思路</h2>
+            <p>把每個點 <code>(x, y)</code> 換算成「從 <code>(0, 0)</code> 走到它需要幾步」，兩點步數相減就完事！觀察斜線規律：凡是 <code>x + y = a</code> 的點都在同一條第 <code>a</code> 條斜線上（第 0 層有 1 點、第 1 層有 2 點……前面 0 到 a-1 層總共有 <code>1 + 2 + ... + a = a * (a + 1) / 2</code> 個點），而到了第 <code>a</code> 層是從 <code>(0, a)</code> 往右下走到 <code>(a, 0)</code>，所以再走 <code>x</code> 步就到 <code>(x, y)</code>！公式直接出爐：<strong><code>step(x, y) = a * (a + 1) / 2 + x</code></strong>（其中 <code>a = x + y</code>）。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>讀入測資數 <code>T</code>，用 <code>for (int i = 1; i &lt;= T; i++)</code> 方便直接印 <code>Case i:</code>。</li><li>用 <strong><code>long long</code></strong> 讀入 <code>x1, y1, x2, y2</code>（因為 <code>x + y</code> 最高到 200000，平方會達 4×10¹⁰，超過 <code>int</code> 上限！）。</li><li>算起點與終點所在的斜線層數：<code>a = x1 + y1</code>、<code>b = x2 + y2</code>。</li><li>套公式算出兩個點從 <code>(0, 0)</code> 出發的步數編號：<code>start = a * (a + 1) / 2 + x1</code>、<code>end = b * (b + 1) / 2 + x2</code>。</li><li>相減輸出 <code>"Case " &lt;&lt; i &lt;&lt; ": " &lt;&lt; end - start &lt;&lt; endl;</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10642">
+            <div class="worked-head"><h2 id="example-10642"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>驗證前 6 個點與 (0, 3) → (3, 0) 的公式結果</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10642"><thead><tr><th scope="col">座標 (x, y)</th><th scope="col">層數 a = x + y</th><th scope="col">a*(a+1)/2 + x</th><th scope="col">對應路徑順序</th></tr></thead><tbody><tr><td>(0, 0)</td><td>0</td><td>0 + 0 = 0</td><td>起點第 0 步</td></tr><tr><td>(0, 1) → (1, 0)</td><td>1</td><td>1+0=1 → 1+1=2</td><td>第 1 步 → 第 2 步</td></tr><tr><td>(0, 2) → (1, 1) → (2, 0)</td><td>2</td><td>3+0=3 → 3+1=4 → 3+2=5</td><td>第 3 → 4 → 5 步</td></tr><tr><td>(0, 3) 到 (3, 0)</td><td>皆為 3</td><td>start = 6+0 = 6, end = 6+3 = 9</td><td>end − start = <strong>3</strong></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>一定要用 <code>long long</code>！</strong> <code>x, y &lt;= 100000</code> 時 <code>a</code> 最大 200000，<code>a * (a + 1)</code> 約 4×10¹⁰，用 <code>int</code> 必溢位。</li><li>層內位移加的是 <strong><code>+ x</code></strong>（不是 <code>+ y</code>！因為同一斜線是從 <code>(0, a)</code> 走到 <code>(a, 0)</code>，<code>x</code> 從 0 遞增到 <code>a</code>）。</li><li>注意輸出格式是 <code>Case 1: 1</code>（沒有 <code>#</code> 號！別跟 11063 的 <code>Case #1:</code> 或 10189 的 <code>Field #1:</code> 混在一起）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 14 週講義，第 16 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 14 週講義，第 16 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10642">複製程式碼</button>
+                </div>
+                <pre><code id="code-10642">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int T;
+    cin &gt;&gt; T;
+
+    for (int i = 1; i &lt;= T; i++) {
+        long long x1, y1, x2, y2;
+        cin &gt;&gt; x1 &gt;&gt; y1 &gt;&gt; x2 &gt;&gt; y2;
+
+        long long a = x1 + y1;
+        long long b = x2 + y2;
+
+        long long start = a * (a + 1) / 2 + x1;
+        long long end = b * (b + 1) / 2 + x2;
+
+        cout &lt;&lt; &quot;Case &quot; &lt;&lt; i &lt;&lt; &quot;: &quot; &lt;&lt; end - start &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 14 週講義，第 8 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/106/10642.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10170" data-question="uva-10170"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10170</small><span class="study-only">無限房間的旅館</span></span></a><a class="next" href="#uva-118" data-question="uva-118"><span><small>下一題 · UVa 118</small><span class="study-only">機器人探索與邊界標記</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-118" data-lab="14" aria-labelledby="title-118">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 118<span class="study-only"> · 方向轉向模擬、試探座標 (nx, ny)、scent 標記陣列</span></p>
+              <h1 class="problem-title study-only" id="title-118" tabindex="-1">機器人探索與邊界標記</h1>
+              <p class="english-name" lang="en">Mutant Flatworld Explorers</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-118" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">矩形世界的左下角是 <code>(0, 0)</code>、右上角是 <code>(X, Y)</code>。多台機器人依序根據指令 <code>L</code>（左轉）、<code>R</code>（右轉）、<code>F</code>（前進一格）移動。如果走出邊界就會消失並輸出 <code>LOST</code>，但在掉落前的最後一格會留下 <code>scent</code> 標記；之後站在這格的機器人若收到會掉出去的 <code>F</code> 指令，會自動忽略該指令繼續活著！</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">4 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_118_1.png" alt="UVa 118 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_118_2.png" alt="UVa 118 English problem statement page 2" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_118_3.png" alt="UVa 118 English problem statement page 3" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_118_4.png" alt="UVa 118 English problem statement page 4" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/1/118.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>5 3
+1 1 E
+RFRFRFRF
+3 2 N
+FRRFLLFFRRFLL
+0 3 W
+LLFFFLFLFL</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">1 1 E
+3 3 N LOST
+2 3 S</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>第一行是邊界右上角 <code>X Y</code>（≤ 50）。接著每筆機器人有兩行：初始位置與方向 <code>x y dir</code>（N/S/E/W），以及指令字串 <code>commands</code>，讀到 EOF 為止。</dd></div>
+            <div><dt>輸出重點</dt><dd>每台機器人輸出一行 <code>x y dir</code>；若掉出邊界則在後方加上 <code> LOST</code>（印掉落前的最後合法位置與方向）。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-118">
+            <h2 id="idea-118">核心思路</h2>
+            <p>這題有兩個超關鍵細節：第一，移動前不要直接改 <code>x, y</code>，要先用暫存變數 <code>nx, ny</code> 算「試探的下一步」；第二，<strong><code>scent[51][51]</code> 陣列必須宣告在 <code>while</code> 外面</strong>，因為前一台機器人留下的氣味要留給後面的所有機器人用！如果 <code>(nx, ny)</code> 出界了：這格沒標記就留標記 + 設 <code>lost = true</code> + <code>break</code>；如果這格已經有標記，就什麼都不做（等於忽略這步 <code>F</code>），繼續執行下一個指令。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>讀入世界右上角 <code>X, Y</code>，並在 <code>while</code> 外面開 <code>bool scent[51][51] = {false};</code> 記錄所有掉落標記（座標最大 50，開 51 格才不會越界）。</li><li>每台機器人用 <code>while (cin &gt;&gt; x &gt;&gt; y &gt;&gt; dir &gt;&gt; commands)</code> 讀入，初始化 <code>bool lost = false;</code>。</li><li>依序讀取每個指令 <code>c = commands[i]</code>：<code>'R'</code> 順時針轉（N→E→S→W→N）；<code>'L'</code> 逆時針轉（N→W→S→E→N）。</li><li>若為 <code>'F'</code>，先算下一步試探位置 <code>(nx, ny)</code>（N: <code>ny++</code>、S: <code>ny--</code>、E: <code>nx++</code>、W: <code>nx--</code>）。</li><li>檢查 <code>nx &lt; 0 || nx &gt; X || ny &lt; 0 || ny &gt; Y</code>：出界時，只有 <code>if (!scent[x][y])</code> 才把 <code>scent[x][y] = true</code>、<code>lost = true</code> 並 <code>break</code>（已經有 scent 就什麼都不做，直接略過）；沒出界就正式更新 <code>x = nx; y = ny;</code>。</li><li>印出 <code>x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; dir</code>，若 <code>lost</code> 為真補印 <code>" LOST"</code>，最後換行。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-118">
+            <div class="worked-head"><h2 id="example-118"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例 5×3 地圖中第 2 台與第 3 台機器人的互動</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-118"><thead><tr><th scope="col">機器人</th><th scope="col">關鍵步驟</th><th scope="col">scent 狀態</th><th scope="col">輸出</th></tr></thead><tbody><tr><td>第 1 台：<code>1 1 E</code></td><td><code>RFRFRFRF</code> 繞一圈回原地</td><td>無新增</td><td><code>1 1 E</code></td></tr><tr><td>第 2 台：<code>3 2 N</code></td><td>走到 (3, 3) 面向 N 再收 <code>F</code> → <code>ny=4 &gt; 3</code> 出界！</td><td>標記 <code>scent[3][3] = true</code></td><td><code>3 3 N LOST</code></td></tr><tr><td>第 3 台：<code>0 3 W</code></td><td>走到 (3, 3) 面向 N 收 <code>F</code> 想出界，但 <code>scent[3][3]</code> 已是 true → 忽略此步繼續走！</td><td>保留標記，機器人存活</td><td><code>2 3 S</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong><code>scent[51][51]</code> 絕對不能放在 <code>while</code> 裡面</strong>！如果每台機器人都歸零，前面留的標記就全白費了。</li><li>注意題目座標系：北方 <code>N</code> 是 <strong><code>y + 1</code></strong>（往上是 y 增加，不是陣列往上的 row - 1），東方 <code>E</code> 是 <code>x + 1</code>。</li><li>碰到出界且 <code>scent[x][y]</code> 已經是 <code>true</code> 時，<strong>只忽略這一個 <code>F</code> 指令，千萬不能 <code>break</code></strong>，後面的指令還要繼續跑！</li><li>合法座標包含邊界 <code>0</code> 到 <code>X</code>、<code>0</code> 到 <code>Y</code>（含等號），所以出界條件是嚴格 <code>&lt; 0</code> 或 <code>&gt; X</code>。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 14 週講義，第 26 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 14 週講義，第 26 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-118">複製程式碼</button>
+                </div>
+                <pre><code id="code-118">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int X, Y;
+    cin &gt;&gt; X &gt;&gt; Y;
+
+    bool scent[51][51] = {false};
+
+    int x, y;
+    char dir;
+    string commands;
+
+    while (cin &gt;&gt; x &gt;&gt; y &gt;&gt; dir &gt;&gt; commands) {
+        bool lost = false;
+
+        for (int i = 0; i &lt; commands.size(); i++) {
+            char c = commands[i];
+
+            if (c == &#x27;R&#x27;) {
+                if (dir == &#x27;N&#x27;) dir = &#x27;E&#x27;;
+                else if (dir == &#x27;E&#x27;) dir = &#x27;S&#x27;;
+                else if (dir == &#x27;S&#x27;) dir = &#x27;W&#x27;;
+                else dir = &#x27;N&#x27;;
+            }
+            else if (c == &#x27;L&#x27;) {
+                if (dir == &#x27;N&#x27;) dir = &#x27;W&#x27;;
+                else if (dir == &#x27;W&#x27;) dir = &#x27;S&#x27;;
+                else if (dir == &#x27;S&#x27;) dir = &#x27;E&#x27;;
+                else dir = &#x27;N&#x27;;
+            }
+            else if (c == &#x27;F&#x27;) {
+                int nx = x;
+                int ny = y;
+
+                if (dir == &#x27;N&#x27;) ny++;
+                else if (dir == &#x27;S&#x27;) ny--;
+                else if (dir == &#x27;E&#x27;) nx++;
+                else if (dir == &#x27;W&#x27;) nx--;
+
+                if (nx &lt; 0 || nx &gt; X || ny &lt; 0 || ny &gt; Y) {
+                    if (!scent[x][y]) {
+                        scent[x][y] = true;
+                        lost = true;
+                        break;
+                    }
+                }
+                else {
+                    x = nx;
+                    y = ny;
+                }
+            }
+        }
+
+        cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; &quot; &quot; &lt;&lt; dir;
+
+        if (lost) {
+            cout &lt;&lt; &quot; LOST&quot;;
+        }
+
+        cout &lt;&lt; endl;
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 14 週講義，第 17 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/1/118.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-10642" data-question="uva-10642"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 10642</small><span class="study-only">斜線網格步數</span></span></a><a class="next" href="#uva-10189" data-question="uva-10189"><span><small>下一題 · UVa 10189</small><span class="study-only">踩地雷提示地圖</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></a></nav>
+      </article>
+      <article class="problem" id="uva-10189" data-lab="14" aria-labelledby="title-10189">
+        <header>
+          <div class="title-row">
+            <div>
+              <p class="topic">UVa 10189<span class="study-only"> · 二維陣列八方向掃描、測資間空行</span></p>
+              <h1 class="problem-title study-only" id="title-10189" tabindex="-1">踩地雷提示地圖</h1>
+              <p class="english-name" lang="en">Minesweeper</p>
+            </div>
+            <button class="done-toggle" type="button" data-done-id="uva-10189" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>標記已熟</span>
+            </button>
+          </div>
+          <p class="lead study-only">給你一張 <code>n × m</code> 的踩地雷地圖，<code>*</code> 代表地雷、<code>.</code> 代表安全格。請把每個安全格 <code>.</code> 換成周圍 8 格（上下左右＋四個斜角）裡地雷的數量，地雷維持 <code>*</code>。</p>
+        </header>
+        <section class="block en-block" aria-label="老師講義英文原題">
+          <details class="fold en-fold" open>
+            <summary><span>英文原題（老師講義原文 · 考試介面）</span><span class="summary-meta">2 頁</span></summary>
+            <div class="fold-body en-body">
+              <figure class="en-slide"><img src="en/uva_10189_1.png" alt="UVa 10189 English problem statement page 1" loading="lazy"></figure>
+              <figure class="en-slide"><img src="en/uva_10189_2.png" alt="UVa 10189 English problem statement page 2" loading="lazy"></figure>
+              <p class="en-footer"><a href="https://onlinejudge.org/external/101/10189.pdf" target="_blank" rel="noopener">開啟 UVa 官方英文原題 PDF</a></p>
+            </div>
+          </details>
+        </section>
+        <div class="samples">
+          <div><h3 class="sample-label">Sample Input / 範例輸入</h3><pre>4 4
+*...
+....
+.*..
+....
+3 5
+**...
+.....
+.*...
+0 0</pre></div>
+          <div><h3 class="sample-label">Sample Output / 範例輸出</h3><pre lang="en">Field #1:
+*100
+2210
+1*10
+1110
+
+Field #2:
+**100
+33200
+1*100</pre></div>
+        </div>
+        <div class="study-only">
+          <dl class="contract">
+            <div><dt>輸入重點</dt><dd>多筆測資，每筆先給地圖大小 <code>n m</code>（<code>0 &lt; n, m &lt;= 100</code>），接著 <code>n</code> 行每行 <code>m</code> 個字元；讀到 <code>0 0</code> 結束。</dd></div>
+            <div><dt>輸出重點</dt><dd>每筆先印 <code>Field #k:</code>，接著印出 <code>n × m</code> 結果；<strong>兩筆測資之間空一行</strong>（最後一筆後面不要空行）。</dd></div>
+          </dl>
+          <section class="intuition-box" aria-labelledby="idea-10189">
+            <h2 id="idea-10189">核心思路</h2>
+            <p>不用手寫 8 個 <code>if</code> 判斷八個方向！老師用兩層偏移量迴圈 <code>x = -1..1</code>、<code>y = -1..1</code> 一次掃遍以 <code>(i, j)</code> 為中心的 3×3 範圍（因為目前這格 <code>(i, j)</code> 已經確定不是 <code>'*'</code>，連中心 <code>(0, 0)</code> 一起掃也不會多算！），只要新座標 <code>(ni, nj)</code> 在界內且是 <code>'*'</code> 就把 <code>count++</code>。</p>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">01</span>對照老師程式的解題步驟</h2>
+            <ol class="steps"><li>外層 <code>while (cin &gt;&gt; n &gt;&gt; m)</code>，讀到 <code>n == 0 &amp;&amp; m == 0</code> 就 <code>break</code>。</li><li>跟 10062 一樣的空行技巧：<code>if (field &gt; 0) cout &lt;&lt; endl;</code>，然後 <code>field++</code>。</li><li>讀入整張地圖 <code>a[i][j]</code>，印出標題 <code>"Field #" &lt;&lt; field &lt;&lt; ":" &lt;&lt; endl;</code>。</li><li>雙層迴圈走訪每個格子 <code>(i, j)</code>：如果 <code>a[i][j] == '*'</code> 就直接印 <code>'*'</code>；否則設 <code>count = 0</code>，用 <code>x = -1..1</code>、<code>y = -1..1</code> 算出鄰居 <code>ni = i + x</code>、<code>nj = j + y</code>。</li><li>確認 <code>ni &gt;= 0 &amp;&amp; ni &lt; n &amp;&amp; nj &gt;= 0 &amp;&amp; nj &lt; m</code> 且 <code>a[ni][nj] == '*'</code> 就 <code>count++</code>，掃完印出 <code>count</code>；每一列結束補一個 <code>endl</code>。</li></ol>
+          </section>
+          <section class="worked" aria-labelledby="example-10189">
+            <div class="worked-head"><h2 id="example-10189"><span class="section-number" aria-hidden="true">02</span>跟著算一次</h2><p>追蹤範例 1 的 (1, 1)（第 2 列第 2 行）如何算周圍地雷數</p></div>
+            <div class="table-wrap"><table aria-labelledby="example-10189"><thead><tr><th scope="col">偏移 (x, y)</th><th scope="col">鄰居 (ni, nj)</th><th scope="col">地圖內容</th><th scope="col">count 累計</th></tr></thead><tbody><tr><td><code>(-1, -1)</code></td><td>(0, 0)</td><td><code>*</code>（地雷！）</td><td>1</td></tr><tr><td><code>(+1, 0)</code></td><td>(2, 1)</td><td><code>*</code>（地雷！）</td><td>2</td></tr><tr><td>其餘 7 格</td><td>(0,1),(0,2),(1,0),(1,1),(1,2),(2,0),(2,2)</td><td>皆為 <code>.</code></td><td>維持 2</td></tr><tr><td>結果</td><td>位置 (1, 1)</td><td>輸出 <strong>2</strong></td><td>對照範例第 2 列 <code>2210</code></td></tr></tbody></table></div>
+          </section>
+          <section class="block">
+            <h2 class="section-title"><span class="section-number" aria-hidden="true">03</span>容易錯在哪</h2>
+            <ul class="pitfalls"><li><strong>空行規則跟 10062 一樣是「兩筆之間空一行」</strong>，不要寫在每筆結尾，否則最後多一個空行可能 PE！老師用 <code>if (field &gt; 0) cout &lt;&lt; endl;</code> 完美處理。</li><li><strong>一定要先判斷邊界再讀取 <code>a[ni][nj]</code></strong>（寫在同一條 <code>if</code> 的話也必須邊界條件放前面，利用短路求值防越界）。</li><li>標題格式是 <code>Field #1:</code>（有 <code>#</code> 號和冒號，且 <code>Field</code> 與 <code>#</code> 之間有一個空白）。</li></ul>
+          </section>
+          <section class="block" aria-label="老師程式碼">
+            <details class="fold" open>
+              <summary><span>老師的 C++ 原始碼（一字不差）</span><span class="summary-meta">第 14 週講義，第 33 頁</span></summary>
+              <div class="fold-body">
+                <div class="code-toolbar">
+                  <p class="solution-source">完全對照老師投影片程式碼 · 第 14 週講義，第 33 頁</p>
+                  <button class="copy-btn" type="button" data-copy-target="code-10189">複製程式碼</button>
+                </div>
+                <pre><code id="code-10189">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, m;
+    int field = 0;
+    char a[105][105];
+
+    while (cin &gt;&gt; n &gt;&gt; m) {
+        if (n == 0 &amp;&amp; m == 0) {
+            break;
+        }
+
+        if (field &gt; 0) {
+            cout &lt;&lt; endl;
+        }
+
+        field++;
+
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; m; j++) {
+                cin &gt;&gt; a[i][j];
+            }
+        }
+
+        cout &lt;&lt; &quot;Field #&quot; &lt;&lt; field &lt;&lt; &quot;:&quot; &lt;&lt; endl;
+
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; m; j++) {
+                if (a[i][j] == &#x27;*&#x27;) {
+                    cout &lt;&lt; &#x27;*&#x27;;
+                }
+                else {
+                    int count = 0;
+
+                    for (int x = -1; x &lt;= 1; x++) {
+                        for (int y = -1; y &lt;= 1; y++) {
+                            int ni = i + x;
+                            int nj = j + y;
+
+                            if (ni &gt;= 0 &amp;&amp; ni &lt; n &amp;&amp;
+                                nj &gt;= 0 &amp;&amp; nj &lt; m) {
+                                if (a[ni][nj] == &#x27;*&#x27;) {
+                                    count++;
+                                }
+                            }
+                        }
+                    }
+
+                    cout &lt;&lt; count;
+                }
+            }
+            cout &lt;&lt; endl;
+        }
+    }
+
+    return 0;
+}</code></pre>
+              </div>
+            </details>
+          </section>
+        </div>
+        <p class="source-line">第 14 週講義，第 27 頁 · 期末考範圍（第 10–14 週，抽 4 題）<a href="https://onlinejudge.org/external/101/10189.pdf" target="_blank" rel="noopener">英文原題 PDF</a></p>
+        <nav class="pager" aria-label="前後題"><a class="prev" href="#uva-118" data-question="uva-118"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span><small>上一題 · UVa 118</small><span class="study-only">機器人探索與邊界標記</span></span></a></nav>
+      </article>
+    </main>
+  </div>
+</div>
+<script>
+(() => {
+  const articles = [...document.querySelectorAll("article.problem")];
+  if (!articles.length) return;
+  const byId = new Map(articles.map((article, i) => [article.id, i]));
+  const catalog = document.getElementById("catalog");
+  const catalogNav = catalog.querySelector("nav");
+  const reader = document.getElementById("reader");
+  const open = document.getElementById("open-toc");
+  const close = document.getElementById("close-toc");
+  const scrim = document.getElementById("scrim");
+  const prev = document.getElementById("go-prev");
+  const next = document.getElementById("go-next");
+  const doneSummary = document.getElementById("done-summary");
+  const doneFill = document.getElementById("done-fill");
+  const examBtn = document.getElementById("exam-mode-btn");
+  const narrow = matchMedia("(max-width: 760px)");
+  const STORAGE_KEY = "cpe-final-done-v1";
+  let active = -1;
+
+  examBtn?.addEventListener("click", () => {
+    const on = document.documentElement.classList.toggle("exam-mode");
+    examBtn.setAttribute("aria-pressed", String(on));
+    examBtn.textContent = on ? "顯示解析與程式" : "只看英文題";
+    if (on) {
+      const cur = articles[active];
+      const enFold = cur?.querySelector(".en-fold");
+      if (enFold) enFold.open = true;
+    }
+  });
+
+  function loadDone() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch {
+      return new Set();
+    }
+  }
+  const doneSet = loadDone();
+  function saveDone() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+    } catch {}
+  }
+  function syncDoneUI() {
+    for (const link of catalogNav.querySelectorAll("a[data-question]")) {
+      link.classList.toggle("is-done", doneSet.has(link.dataset.question));
+    }
+    for (const btn of document.querySelectorAll(".done-toggle")) {
+      const isDone = doneSet.has(btn.dataset.doneId);
+      btn.setAttribute("aria-pressed", String(isDone));
+      btn.querySelector("span").textContent = isDone ? "已熟練" : "標記已熟";
+    }
+    doneSummary.textContent = `${doneSet.size} / ${articles.length}`;
+    doneFill.style.width = `${(doneSet.size / articles.length) * 100}%`;
+  }
+
+  function selectedIndex() {
+    const hash = location.hash.slice(1);
+    if (hash === "lesson" && active >= 0) return active;
+    if (byId.has(hash)) return byId.get(hash);
+    if (/^lab-(1[0-4])$/.test(hash)) {
+      const position = articles.findIndex(article => article.dataset.lab === hash.slice(4));
+      if (position >= 0) return position;
+    }
+    return 0;
+  }
+  function showMenu(visible, focus = false) {
+    const enabled = visible && narrow.matches;
+    catalog.classList.toggle("open", enabled);
+    open.setAttribute("aria-expanded", String(enabled));
+    scrim.hidden = !enabled;
+    reader.inert = enabled;
+    document.body.classList.toggle("menu-open", enabled);
+    if (enabled) close.focus();
+    else if (focus) open.focus();
+  }
+  function setNeighbor(link, i) {
+    if (i < 0 || i >= articles.length) {
+      link.removeAttribute("href");
+      link.removeAttribute("data-question");
+      link.setAttribute("aria-disabled", "true");
+    } else {
+      const id = articles[i].id;
+      link.href = "#" + id;
+      link.dataset.question = id;
+      link.removeAttribute("aria-disabled");
+    }
+  }
+  function render(i, focus = false) {
+    if (i < 0 || i >= articles.length) return;
+    if (active !== i) {
+      active = i;
+      for (const [index, article] of articles.entries()) article.hidden = index !== i;
+      for (const link of catalogNav.querySelectorAll("a")) {
+        if (link.dataset.question === articles[i].id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      document.getElementById("current-week").textContent = "第 " + articles[i].dataset.lab + " 週";
+      document.getElementById("current-count").textContent = String(i + 1).padStart(2, "0") + " / " + articles.length;
+      setNeighbor(prev, i - 1);
+      setNeighbor(next, i + 1);
+      document.title = articles[i].querySelector("h1").textContent + " · CPE 期末複習";
+      if (document.documentElement.classList.contains("exam-mode")) {
+        const enFold = articles[i].querySelector(".en-fold");
+        if (enFold) enFold.open = true;
+      }
+    }
+    if (focus) {
+      showMenu(false);
+      window.scrollTo({top:0, behavior:"instant"});
+      articles[i].querySelector("h1").focus({preventScroll:true});
+    }
+    const link = catalogNav.querySelector("[aria-current]");
+    if (link && link.getClientRects().length) {
+      const item = link.getBoundingClientRect();
+      const viewport = catalogNav.getBoundingClientRect();
+      if (item.bottom > viewport.bottom) catalogNav.scrollTop += item.bottom - viewport.bottom + 8;
+      else if (item.top < viewport.top) catalogNav.scrollTop += item.top - viewport.top - 8;
+    }
+  }
+  function navigateTo(i) {
+    if (i < 0 || i >= articles.length) return;
+    const hash = "#" + articles[i].id;
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    render(i, true);
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-question]");
+    if (link && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const i = byId.get(link.dataset.question);
+      if (i !== undefined) {
+        event.preventDefault();
+        navigateTo(i);
+      }
+      return;
+    }
+    const doneBtn = event.target.closest(".done-toggle");
+    if (doneBtn) {
+      const id = doneBtn.dataset.doneId;
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      saveDone();
+      syncDoneUI();
+      return;
+    }
+    const copyBtn = event.target.closest(".copy-btn");
+    if (copyBtn) {
+      const codeEl = document.getElementById(copyBtn.dataset.copyTarget);
+      if (codeEl && navigator.clipboard) {
+        navigator.clipboard.writeText(codeEl.textContent).then(() => {
+          copyBtn.textContent = "已複製";
+          copyBtn.classList.add("copied");
+          setTimeout(() => {
+            copyBtn.textContent = "複製程式碼";
+            copyBtn.classList.remove("copied");
+          }, 1400);
+        });
+      }
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash !== "#lesson" && selectedIndex() !== active) render(selectedIndex(), true);
+  });
+  window.addEventListener("popstate", () => {
+    if (selectedIndex() !== active) render(selectedIndex(), true);
+  });
+  open.addEventListener("click", () => showMenu(true));
+  close.addEventListener("click", () => showMenu(false, true));
+  scrim.addEventListener("click", () => showMenu(false, true));
+  narrow.addEventListener("change", () => showMenu(false));
+  document.addEventListener("keydown", event => {
+    if (catalog.classList.contains("open")) {
+      if (event.key === "Escape") showMenu(false, true);
+      if (event.key === "Tab") {
+        const first = catalog.querySelector(".brand");
+        const last = catalogNav.querySelectorAll("a")[articles.length - 1];
+        if (event.shiftKey && document.activeElement === first) {event.preventDefault();last?.focus();}
+        else if (!event.shiftKey && document.activeElement === last) {event.preventDefault();first.focus();}
+      }
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (event.key === "ArrowLeft" && active > 0) {
+      event.preventDefault();
+      navigateTo(active - 1);
+    } else if (event.key === "ArrowRight" && active < articles.length - 1) {
+      event.preventDefault();
+      navigateTo(active + 1);
+    }
+  });
+
+  document.documentElement.classList.add("interactive");
+  syncDoneUI();
+  render(selectedIndex());
+})();
+</script>
+</body>
+</html>
